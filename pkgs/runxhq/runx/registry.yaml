@@ -39,6 +39,8 @@ packages:
             files:
               - name: runx
                 src: "{{.AssetWithoutExt}}/runx"
+        github_artifact_attestations:
+          signer_workflow: runxhq/runx/.github/workflows/release.yml
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/runxhq/runx/releases/download/{{.Version}}/runx-{{.SemVer}}-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -75,3 +77,5 @@ packages:
                 src: "{{.AssetWithoutExt}}/runx"
               - name: runx-js-worker
                 src: "{{.AssetWithoutExt}}/runx-js-worker"
+        github_artifact_attestations:
+          signer_workflow: runxhq/runx/.github/workflows/release.yml

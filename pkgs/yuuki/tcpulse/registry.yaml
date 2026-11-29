@@ -56,6 +56,19 @@ packages:
         supported_envs:
           - linux
           - darwin
+      - version_constraint: semver("< 0.9.0")
+        type: http
+        url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_checksums.txt
+          asset: tcpulse_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -69,3 +82,5 @@ packages:
         supported_envs:
           - linux
           - darwin
+        github_artifact_attestations:
+          signer_workflow: yuuki/tcpulse/.github/workflows/release.yml

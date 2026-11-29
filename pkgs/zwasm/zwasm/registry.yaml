@@ -30,6 +30,36 @@ packages:
         supported_envs:
           - linux
           - darwin/arm64
+      - version_constraint: semver("<= 2.12.0")
+        type: http
+        url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+            replacements: {}
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -60,3 +90,5 @@ packages:
           - linux
           - darwin/arm64
           - windows/amd64
+        github_artifact_attestations:
+          signer_workflow: zwasm/zwasm/.github/workflows/release.yml

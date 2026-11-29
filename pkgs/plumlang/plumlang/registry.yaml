@@ -32,3 +32,5 @@ packages:
             url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip
             asset: plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        github_artifact_attestations:
+          signer_workflow: plumlang/plumlang/.github/workflows/release.yml

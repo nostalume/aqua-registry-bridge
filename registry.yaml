@@ -1994,6 +1994,44 @@ packages:
           - darwin
           - windows
           - amd64
+      - version_constraint: semver("< 16.0.0")
+        type: http
+        url: https://gh-proxy.org/github.com/BurntSushi/ripgrep/releases/download/{{.Version}}/ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        files:
+          - name: rg
+            src: ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}/rg
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/BurntSushi/ripgrep/releases/download/{{.Version}}/ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            goarch: amd64
+            replacements:
+              linux: unknown-linux-musl
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/BurntSushi/ripgrep/releases/download/{{.Version}}/ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            goarch: arm64
+            replacements:
+              linux: unknown-linux-gnu
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/BurntSushi/ripgrep/releases/download/{{.Version}}/ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            checksum:
+              enabled: false
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/BurntSushi/ripgrep/releases/download/{{.Version}}/ripgrep-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -2032,6 +2070,8 @@ packages:
             format: zip
             checksum:
               enabled: false
+        github_artifact_attestations:
+          signer_workflow: BurntSushi/ripgrep/.github/workflows/release.yml
   - type: http
     url: https://gh-proxy.org/github.com/BurntSushi/xsv/releases/download/{{.Version}}/xsv-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
     repo_owner: BurntSushi
@@ -7307,6 +7347,35 @@ packages:
     description: A modern, cross-platform ping with real-time diagnostics, network context, quality scoring, and multi-target monitoring
     version_constraint: "false"
     version_overrides:
+      - version_constraint: semver("<= 1.5.4")
+        type: http
+        url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/sping-{{.Version}}-{{.OS}}-{{.Arch}}
+        asset: sping-{{.Version}}-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/sping-{{.Version}}-{{.OS}}-{{.Arch}}
+            replacements:
+              arm64: aarch64
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/sping-{{.Version}}-{{.OS}}-{{.Arch}}
+            replacements:
+              amd64: amd64
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
       - version_constraint: semver("<= 1.5.5")
         type: http
         url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/sping-{{.Version}}-{{.OS}}-{{.Arch}}
@@ -7336,6 +7405,8 @@ packages:
           - linux
           - darwin/arm64
           - windows/amd64
+        github_artifact_attestations:
+          signer_workflow: LambdaBytes/sping/.github/workflows/release.yml
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/LambdaBytes/sping/releases/download/{{.Version}}/sping-{{.Version}}-{{.OS}}-{{.Arch}}
@@ -7382,6 +7453,8 @@ packages:
           - linux
           - darwin/arm64
           - windows/amd64
+        github_artifact_attestations:
+          signer_workflow: LambdaBytes/sping/.github/workflows/release.yml
   - type: github_release
     repo_owner: LargeModGames
     repo_name: spotatui
@@ -15615,6 +15688,397 @@ packages:
           url: "{{.AssetURL}}.sha"
           asset: "{{.Asset}}.sha"
           algorithm: sha256
+  - type: github_release
+    repo_owner: adoptium
+    repo_name: temurin17-binaries
+    description: Eclipse Temurin JDK 17
+    search_words:
+      - jdk
+      - openjdk
+    version_filter: Version matches "^jdk-17\\.[\\d.]+\\+\\d+$"
+    version_prefix: jdk-
+    asset: OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+    format: tar.gz
+    # Temurin doesn't publish Windows ARM64 builds of JDK 17, so use the x64 build.
+    windows_arm_emulation: true
+    replacements:
+      amd64: x64
+      arm64: aarch64
+      darwin: mac
+    checksum:
+      type: http
+      url: "{{.AssetURL}}.sha256.txt"
+      asset: "{{.Asset}}.sha256.txt"
+      algorithm: sha256
+    files:
+      - name: jar
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jarsigner
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: java
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javac
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javadoc
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javap
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jcmd
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jconsole
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdb
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdeprscan
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdeps
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jfr
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jhsdb
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jimage
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jinfo
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jlink
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jmap
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jmod
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jpackage
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jps
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jrunscript
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jshell
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstack
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstat
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstatd
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: keytool
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: rmiregistry
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: serialver
+        src: "{{.Version}}/bin/{{.FileName}}"
+    overrides:
+      - goos: linux
+        variants:
+          - key: libc
+            value: glibc
+      # JDK 17 has no Alpine build for aarch64. On musl arm64, aqua installs the glibc build,
+      # which needs /lib/ld-linux-aarch64.so.1 and doesn't run on a standard Alpine system.
+      - goos: linux
+        goarch: amd64
+        variants:
+          - key: libc
+            value: musl
+        replacements:
+          linux: alpine-linux
+        # Alpine builds are headless, so jconsole can't run on them.
+        files:
+          - name: jar
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/bin/{{.FileName}}"
+      - goos: darwin
+        files:
+          - name: jar
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jconsole
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+      - goos: windows
+        format: zip
+        files:
+          - name: jabswitch
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jaccessinspector
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jaccesswalker
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jar
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javaw
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jconsole
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: kinit
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: klist
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: ktab
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/bin/{{.FileName}}"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "jdk-17+35"
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        asset: OpenJDK17-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+      # The aarch64 Linux archive of 17.0.2+8 has no .sha256.txt file, so read the checksum from the metadata file of each archive.
+      - version_constraint: Version == "jdk-17.0.2+8"
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.json"
+          asset: "{{.Asset}}.json"
+          algorithm: sha256
+          file_format: regexp
+          pattern:
+            checksum: '"sha256": "([0-9a-f]{64})"'
+      # The Windows x64 build of 17.0.9+9 was published as jdk-17.0.9+9.1.
+      - version_constraint: Version == "jdk-17.0.9+9"
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        supported_envs:
+          - darwin
+          - linux
+      # The respin keeps the asset names and the directory of 17.0.9+9.
+      - version_constraint: Version == "jdk-17.0.9+9.1"
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_17.0.9_9.{{.Format}}
+        asset: OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_17.0.9_9.{{.Format}}
+        supported_envs:
+          - windows
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_17.0.9_9.{{.Format}}
+            format: zip
+            files:
+              - name: jabswitch
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jaccessinspector
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jaccesswalker
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jar
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jarsigner
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: java
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: javac
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: javadoc
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: javap
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: javaw
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jcmd
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jconsole
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jdb
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jdeprscan
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jdeps
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jfr
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jhsdb
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jimage
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jinfo
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jlink
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jmap
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jmod
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jpackage
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jps
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jrunscript
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jshell
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jstack
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jstat
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: jstatd
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: keytool
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: kinit
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: klist
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: ktab
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: rmiregistry
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+              - name: serialver
+                src: jdk-17.0.9+9/bin/{{.FileName}}
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin17-binaries/releases/download/{{.Version}}/OpenJDK17U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
   - type: http
     url: https://gh-proxy.org/github.com/adoptium/temurin21-binaries/releases/download/{{.Version}}/OpenJDK21U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
     repo_owner: adoptium
@@ -15822,6 +16286,308 @@ packages:
           - name: jmap
             src: "{{.Version}}/bin/{{.FileName}}"
           - name: jmod
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jwebserver
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: kinit
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: klist
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: ktab
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/bin/{{.FileName}}"
+  - type: http
+    url: https://gh-proxy.org/github.com/adoptium/temurin25-binaries/releases/download/{{.Version}}/OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+    repo_owner: adoptium
+    repo_name: temurin25-binaries
+    description: Eclipse Temurin JDK 25
+    search_words:
+      - jdk
+      - openjdk
+    version_filter: Version matches "^jdk-25\\.[\\d.]+\\+\\d+$"
+    version_prefix: jdk-
+    asset: OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+    format: tar.gz
+    # Temurin doesn't publish Windows ARM64 builds of JDK 25, so use the x64 build.
+    windows_arm_emulation: true
+    replacements:
+      amd64: x64
+      arm64: aarch64
+      darwin: mac
+    checksum:
+      type: http
+      url: "{{.AssetURL}}.sha256.txt"
+      asset: "{{.Asset}}.sha256.txt"
+      algorithm: sha256
+    files:
+      - name: jar
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jarsigner
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: java
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javac
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javadoc
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: javap
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jcmd
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jconsole
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdb
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdeprscan
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jdeps
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jfr
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jhsdb
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jimage
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jinfo
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jlink
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jmap
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jmod
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jnativescan
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jpackage
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jps
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jrunscript
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jshell
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstack
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstat
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jstatd
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: jwebserver
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: keytool
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: rmiregistry
+        src: "{{.Version}}/bin/{{.FileName}}"
+      - name: serialver
+        src: "{{.Version}}/bin/{{.FileName}}"
+    overrides:
+      - goos: linux
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin25-binaries/releases/download/{{.Version}}/OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        variants:
+          - key: libc
+            value: glibc
+      - goos: linux
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin25-binaries/releases/download/{{.Version}}/OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        variants:
+          - key: libc
+            value: musl
+        replacements:
+          linux: alpine-linux
+        # Alpine builds are headless, and headless JDKs don't ship jconsole since 25.0.5 (JDK-8385817).
+        files:
+          - name: jar
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jnativescan
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jwebserver
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/bin/{{.FileName}}"
+      - goos: darwin
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin25-binaries/releases/download/{{.Version}}/OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        files:
+          - name: jar
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jconsole
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jnativescan
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jpackage
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jps
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jrunscript
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jshell
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstack
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstat
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jstatd
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: jwebserver
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: keytool
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: rmiregistry
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+          - name: serialver
+            src: "{{.Version}}/Contents/Home/bin/{{.FileName}}"
+      - goos: windows
+        type: http
+        url: https://gh-proxy.org/github.com/adoptium/temurin25-binaries/releases/download/{{.Version}}/OpenJDK25U-jdk_{{.Arch}}_{{.OS}}_hotspot_{{.SemVer | replace "+" "_"}}.{{.Format}}
+        format: zip
+        files:
+          - name: jabswitch
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jaccessinspector
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jaccesswalker
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jar
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jarsigner
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: java
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javac
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javadoc
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: javaw
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jcmd
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jconsole
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeprscan
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jdeps
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jfr
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jhsdb
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jimage
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jinfo
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jlink
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmap
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jmod
+            src: "{{.Version}}/bin/{{.FileName}}"
+          - name: jnativescan
             src: "{{.Version}}/bin/{{.FileName}}"
           - name: jpackage
             src: "{{.Version}}/bin/{{.FileName}}"
@@ -26218,12 +26984,20 @@ packages:
         supported_envs:
           - darwin
           - windows/amd64
+      - version_constraint: semver("< 10.0.1")
+        type: http
+        url: https://gh-proxy.org/github.com/bazel-contrib/buildtools/releases/download/{{.Version}}/buildozer-{{.OS}}-{{.Arch}}
+        asset: buildozer-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/bazel-contrib/buildtools/releases/download/{{.Version}}/buildozer-{{.OS}}-{{.Arch}}
         asset: buildozer-{{.OS}}-{{.Arch}}
         format: raw
         windows_arm_emulation: true
+        github_artifact_attestations:
+          signer_workflow: bazel-contrib/buildtools/.github/workflows/release.yml
   - type: github_release
     repo_owner: bazelbuild
     repo_name: bazel
@@ -50965,6 +51739,42 @@ packages:
           - windows/amd64
       - version_constraint: semver("<= 0.0.12")
         no_asset: true
+      - version_constraint: semver("<= 0.2.5")
+        type: http
+        url: https://gh-proxy.org/github.com/ewhauser/shuck/releases/download/{{.Version}}/shuck-cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: shuck-cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        windows_arm_emulation: true
+        files:
+          - name: shuck
+            src: "{{.AssetWithoutExt}}/shuck"
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/ewhauser/shuck/releases/download/{{.Version}}/shuck-cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ewhauser/shuck/releases/download/{{.Version}}/shuck-cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: shuck
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/ewhauser/shuck/releases/download/{{.Version}}/shuck-cli-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -51001,6 +51811,8 @@ packages:
           - linux
           - darwin/arm64
           - windows/amd64
+        github_artifact_attestations:
+          signer_workflow: ewhauser/shuck/.github/workflows/release.yml
   - type: http
     url: https://gh-proxy.org/github.com/exercism/cli/releases/download/{{.Version}}/exercism-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
     repo_owner: exercism
@@ -71556,6 +72368,19 @@ packages:
     description: Instant, easy, and predictable development environments
     version_constraint: "false"
     version_overrides:
+      - version_constraint: semver("< 0.22.0")
+        type: http
+        url: https://gh-proxy.org/github.com/jetify-com/devbox/releases/download/{{.Version}}/devbox_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: devbox_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/jetify-com/devbox/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/jetify-com/devbox/releases/download/{{.Version}}/devbox_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -71569,6 +72394,8 @@ packages:
         supported_envs:
           - linux
           - darwin
+        github_artifact_attestations:
+          signer_workflow: jetify-com/devbox/.github/workflows/cli-release.yml
   - type: github_release
     repo_owner: jez
     repo_name: as-tree
@@ -72089,6 +72916,8 @@ packages:
         supported_envs:
           - linux
           - darwin
+        github_artifact_attestations:
+          signer_workflow: jnsahaj/lumen/.github/workflows/release.yml
   - type: github_release
     repo_owner: joehillen
     repo_name: sysz
@@ -86469,6 +87298,8 @@ packages:
             files:
               - name: wt
               - name: git-wt
+        github_artifact_attestations:
+          signer_workflow: max-sixty/worktrunk/.github/workflows/release.yaml
   - type: github_release
     repo_owner: maxpert
     repo_name: marmot
@@ -101660,6 +102491,8 @@ packages:
             url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip
             asset: plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        github_artifact_attestations:
+          signer_workflow: plumlang/plumlang/.github/workflows/release.yml
   - type: github_release
     repo_owner: pluveto
     repo_name: upgit
@@ -107841,6 +108674,8 @@ packages:
             files:
               - name: runx
                 src: "{{.AssetWithoutExt}}/runx"
+        github_artifact_attestations:
+          signer_workflow: runxhq/runx/.github/workflows/release.yml
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/runxhq/runx/releases/download/{{.Version}}/runx-{{.SemVer}}-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -107877,6 +108712,8 @@ packages:
                 src: "{{.AssetWithoutExt}}/runx"
               - name: runx-js-worker
                 src: "{{.AssetWithoutExt}}/runx-js-worker"
+        github_artifact_attestations:
+          signer_workflow: runxhq/runx/.github/workflows/release.yml
   - type: github_release
     repo_owner: russellbanks
     repo_name: Komac
@@ -132864,6 +133701,22 @@ packages:
         supported_envs:
           - darwin
           - windows
+      - version_constraint: semver("<= 1.0.1")
+        type: http
+        url: https://gh-proxy.org/github.com/vercel-labs/agent-desktop/releases/download/{{.Version}}/agent-desktop-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: agent-desktop-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/vercel-labs/agent-desktop/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/vercel-labs/agent-desktop/releases/download/{{.Version}}/agent-desktop-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -132880,6 +133733,8 @@ packages:
           url: https://gh-proxy.org/github.com/vercel-labs/agent-desktop/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: vercel-labs/agent-desktop/.github/workflows/release.yml
   - type: github_release
     repo_owner: version-fox
     repo_name: vfox
@@ -138275,6 +139130,19 @@ packages:
         supported_envs:
           - linux
           - darwin
+      - version_constraint: semver("< 0.9.0")
+        type: http
+        url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_checksums.txt
+          asset: tcpulse_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/yuuki/tcpulse/releases/download/{{.Version}}/tcpulse_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -138288,6 +139156,8 @@ packages:
         supported_envs:
           - linux
           - darwin
+        github_artifact_attestations:
+          signer_workflow: yuuki/tcpulse/.github/workflows/release.yml
   - type: http
     url: https://gh-proxy.org/github.com/yuyaban/gitlab-comment/releases/download/{{.Version}}/gitlab-comment_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
     repo_owner: yuyaban
@@ -139387,6 +140257,36 @@ packages:
         supported_envs:
           - linux
           - darwin/arm64
+      - version_constraint: semver("<= 2.12.0")
+        type: http
+        url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+            replacements: {}
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/zwasm/zwasm/releases/download/{{.Version}}/zwasm-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -139417,6 +140317,8 @@ packages:
           - linux
           - darwin/arm64
           - windows/amd64
+        github_artifact_attestations:
+          signer_workflow: zwasm/zwasm/.github/workflows/release.yml
   - type: github_release
     repo_owner: zyedidia
     repo_name: eget
