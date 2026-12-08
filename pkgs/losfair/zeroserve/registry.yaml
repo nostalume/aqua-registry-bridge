@@ -31,8 +31,8 @@ packages:
           algorithm: sha256
           cosign:
             opts:
-              - --certificate-identity-regexp
-              - "^https://github\\.com/losfair/zeroserve/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/losfair/zeroserve/.github/workflows/ci.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
             bundle:
@@ -41,3 +41,5 @@ packages:
               asset: SHA256SUMS.sigstore.json
         supported_envs:
           - linux
+        github_artifact_attestations:
+          signer_workflow: losfair/zeroserve/.github/workflows/ci.yml

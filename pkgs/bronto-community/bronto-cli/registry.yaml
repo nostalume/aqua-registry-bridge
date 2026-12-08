@@ -37,8 +37,8 @@ packages:
             opts:
               - --certificate
               - https://gh-proxy.org/github.com/bronto-community/bronto-cli/releases/download/{{.Version}}/checksums.txt.pem
-              - --certificate-identity-regexp
-              - "^https://github\\.com/bronto-community/bronto-cli/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/bronto-community/bronto-cli/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --signature
@@ -62,8 +62,8 @@ packages:
             opts:
               - --certificate
               - https://gh-proxy.org/github.com/bronto-community/bronto-cli/releases/download/{{.Version}}/checksums.txt.pem
-              - --certificate-identity-regexp
-              - "^https://github\\.com/bronto-community/bronto-cli/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/bronto-community/bronto-cli/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --signature

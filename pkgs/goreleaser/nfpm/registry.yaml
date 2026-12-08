@@ -175,6 +175,93 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+      # Cosign can't verify the signatures up to v2.15.1 because their certificates are too old: "leaf certificate verification failed"
+      - version_constraint: semver("<= 2.15.1")
+        type: http
+        url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      # Releases up to v2.18.1 were signed by the workflow build.yml
+      - version_constraint: semver("<= 2.18.1")
+        type: http
+        url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt.pem
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/.github/workflows/build.yml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+              - --signature
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt.sig
+              - --certificate-github-workflow-repository
+              - goreleaser/nfpm
+              - --certificate-github-workflow-ref
+              - refs/tags/{{.Version}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      # These releases were signed by the maintainer, not by GitHub Actions
+      - version_constraint: Version in ["v2.19.0", "v2.25.1", "v2.27.0"]
+        type: http
+        url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt.pem
+              - --certificate-identity
+              - carlos@becker.software
+              - --certificate-oidc-issuer
+              - https://gh-proxy.org/github.com/login/oauth
+              - --signature
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt.sig
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: semver("<= 2.43.4")
         type: http
         url: https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/nfpm_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -194,8 +281,8 @@ packages:
             opts:
               - --certificate
               - https://gh-proxy.org/github.com/goreleaser/nfpm/releases/download/{{.Version}}/checksums.txt.pem
-              - --certificate-identity-regexp
-              - "^https://github\\.com/goreleaser/nfpm/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/goreleaser/nfpm/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --signature

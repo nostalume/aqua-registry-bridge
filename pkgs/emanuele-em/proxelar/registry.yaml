@@ -47,3 +47,5 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/emanuele-em/proxelar/releases/download/{{.Version}}/proxelar-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
+        github_artifact_attestations:
+          signer_workflow: emanuele-em/proxelar/.github/workflows/release.yml

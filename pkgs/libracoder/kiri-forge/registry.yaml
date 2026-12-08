@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: libracoder
+    repo_name: kiri-forge
+    description: Daemonless OCI image builder that builds Dockerfiles as a single binary
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/libracoder/kiri-forge/releases/download/{{.Version}}/kiri-forge-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: kiri-forge-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/libracoder/kiri-forge/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/libracoder/kiri-forge/releases/download/{{.Version}}/kiri-forge-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+        supported_envs:
+          - linux
+          - darwin

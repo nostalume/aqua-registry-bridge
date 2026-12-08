@@ -32,7 +32,7 @@ packages:
         supported_envs:
           - linux/amd64
           - darwin
-      - version_constraint: "true"
+      - version_constraint: semver("<= 0.63.3")
         type: http
         url: https://gh-proxy.org/github.com/realm/SwiftLint/releases/download/{{.Version}}/swiftlint_linux_{{.Arch}}.{{.Format}}
         asset: swiftlint_linux_{{.Arch}}.{{.Format}}
@@ -47,3 +47,23 @@ packages:
         supported_envs:
           - linux
           - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/realm/SwiftLint/releases/download/{{.Version}}/swiftlint_linux_{{.Arch}}.{{.Format}}
+        asset: swiftlint_linux_{{.Arch}}.{{.Format}}
+        format: zip
+        files:
+          - name: swiftlint
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/realm/SwiftLint/releases/download/{{.Version}}/portable_swiftlint.{{.Format}}
+            asset: portable_swiftlint.{{.Format}}
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/realm/SwiftLint/releases/download/{{.Version}}/SwiftLint.{{.Arch}}.{{.Format}}
+            asset: SwiftLint.{{.Arch}}.{{.Format}}
+        supported_envs:
+          - linux
+          - darwin
+          - windows

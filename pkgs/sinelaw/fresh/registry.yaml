@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: sinelaw
+    repo_name: fresh
+    description: Terminal based IDE and text editor
+    files:
+      - name: fresh
+        src: "{{.AssetWithoutExt}}/fresh"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.1.27")
+        type: http
+        url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: fresh
+      - version_constraint: semver("<= 0.1.77")
+        type: http
+        url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-no-plugins-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: tar.gz
+            asset: fresh-editor-no-plugins-{{.Arch}}-{{.OS}}.{{.Format}}
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: fresh
+      - version_constraint: semver("<= 0.4.0")
+        type: http
+        url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: tar.xz
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: fresh
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: tar.xz
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/sinelaw/fresh/releases/download/{{.Version}}/fresh-editor-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: fresh

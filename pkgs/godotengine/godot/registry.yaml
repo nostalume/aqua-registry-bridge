@@ -264,7 +264,7 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.exe.{{.Format}}
             asset: Godot_v{{.Version}}_{{.OS}}.exe.{{.Format}}
-      - version_constraint: "true"
+      - version_constraint: semver("< 4.8-stable")
         type: http
         url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.{{.Arch}}.{{.Format}}
         asset: Godot_v{{.Version}}_{{.OS}}.{{.Arch}}.{{.Format}}
@@ -289,6 +289,41 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.universal.{{.Format}}
             asset: Godot_v{{.Version}}_{{.OS}}.universal.{{.Format}}
+            files:
+              - name: godot
+                src: Godot.app/Contents/MacOS/Godot
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.exe.{{.Format}}
+            goarch: amd64
+            asset: Godot_v{{.Version}}_{{.OS}}.exe.{{.Format}}
+            replacements:
+              windows: win64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}_{{.Arch}}.exe.{{.Format}}
+            goarch: arm64
+            asset: Godot_v{{.Version}}_{{.OS}}_{{.Arch}}.exe.{{.Format}}
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.{{.Arch}}.{{.Format}}
+        asset: Godot_v{{.Version}}_{{.OS}}.{{.Arch}}.{{.Format}}
+        format: zip
+        files:
+          - name: godot
+            src: "{{.AssetWithoutExt}}"
+        replacements:
+          amd64: x86_64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/SHA512-SUMS.txt
+          asset: SHA512-SUMS.txt
+          algorithm: sha512
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/godotengine/godot/releases/download/{{.Version}}/Godot_v{{.Version}}_{{.OS}}.{{.Arch}}.{{.Format}}
             files:
               - name: godot
                 src: Godot.app/Contents/MacOS/Godot

@@ -6,6 +6,9 @@ packages:
     description: build APKs from source code
     version_constraint: "false"
     version_overrides:
+      # These releases have no asset
+      - version_constraint: Version in ["v0.14.6", "v0.15.5", "v0.15.7", "v0.16.0", "v0.21.2", "v0.23.13", "v0.43.5"]
+        no_asset: true
       - version_constraint: semver("<= 0.2.0")
         type: http
         url: https://gh-proxy.org/github.com/chainguard-dev/melange/releases/download/{{.Version}}/melange_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -18,8 +21,8 @@ packages:
           - linux
         cosign:
           opts:
-            - --certificate-identity-regexp
-            - "https://github\\.com/chainguard-dev/melange/\\.github/workflows/release\\.yaml@.*"
+            - --certificate-identity
+            - https://gh-proxy.org/github.com/chainguard-dev/melange/.github/workflows/release.yaml@refs/tags/{{.Version}}
             - --certificate-oidc-issuer
             - "https://token.actions.githubusercontent.com"
             - --signature
@@ -37,8 +40,8 @@ packages:
           algorithm: sha256
           cosign:
             opts:
-              - --certificate-identity-regexp
-              - "https://github\\.com/chainguard-dev/melange/\\.github/workflows/release\\.yaml@.*"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/chainguard-dev/melange/.github/workflows/release.yaml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - "https://token.actions.githubusercontent.com"
               - --signature

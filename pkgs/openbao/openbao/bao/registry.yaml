@@ -72,8 +72,8 @@ packages:
             opts:
               - --certificate
               - https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/checksums-{{.OS}}.txt.pem
-              - --certificate-identity-regexp
-              - '^https://github\.com/openbao/openbao/\.github/workflows/release\.yml@refs/tags/.*$'
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/openbao/openbao/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --signature
@@ -124,8 +124,8 @@ packages:
           algorithm: sha256
           cosign:
             opts:
-              - --certificate-identity-regexp
-              - '^https://github\.com/openbao/openbao/\.github/workflows/release\.yml@refs/tags/.*$'
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/openbao/openbao/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --certificate-github-workflow-repository
@@ -140,6 +140,34 @@ packages:
           - goos: windows
             type: http
             url: https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/bao_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      # These pre-releases were signed on the main branch
+      - version_constraint: Version in ["v2.6.0-beta20260622", "v2.7.0-beta20260909"]
+        type: http
+        url: https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/openbao_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: openbao_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/openbao/openbao/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+              - --certificate-github-workflow-repository
+              - openbao/openbao
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/openbao/openbao/releases/download/{{.Version}}/openbao_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
       - version_constraint: "true"
         type: http

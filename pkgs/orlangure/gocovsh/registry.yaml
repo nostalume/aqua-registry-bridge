@@ -6,6 +6,18 @@ packages:
     description: "Go Coverage in your terminal: a tool for exploring Go Coverage reports from the command line"
     version_constraint: "false"
     version_overrides:
+      # Cosign can't verify the signatures up to v0.5.1 because their certificates are too old:
+      # "leaf certificate verification failed" or "certificate does not include required embedded SCT"
+      - version_constraint: semver("<= 0.5.1")
+        type: http
+        url: https://gh-proxy.org/github.com/orlangure/gocovsh/releases/download/{{.Version}}/gocovsh_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: gocovsh_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/orlangure/gocovsh/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/orlangure/gocovsh/releases/download/{{.Version}}/gocovsh_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -18,8 +30,8 @@ packages:
           algorithm: sha256
           cosign:
             opts:
-              - --certificate-identity-regexp
-              - "^https://github\\.com/orlangure/gocovsh/\\.github/workflows/.+\\.ya?ml@refs/tags/"
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/orlangure/gocovsh/.github/workflows/release.yml@refs/tags/{{.Version}}
               - --certificate-oidc-issuer
               - https://token.actions.githubusercontent.com
               - --signature

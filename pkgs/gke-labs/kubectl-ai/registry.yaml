@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - type: github_release
-    repo_owner: GoogleCloudPlatform
+    repo_owner: gke-labs
     repo_name: kubectl-ai
+    aliases:
+      - name: GoogleCloudPlatform/kubectl-ai
     description: AI powered Kubernetes Assistant
     version_constraint: "false"
     version_overrides:
       - version_constraint: "true"
         type: http
-        url: https://gh-proxy.org/github.com/GoogleCloudPlatform/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{.OS}}_{{.Arch}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/gke-labs/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{.OS}}_{{.Arch}}.{{.Format}}
         asset: kubectl-ai_{{.OS}}_{{.Arch}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -18,11 +20,11 @@ packages:
           windows: Windows
         checksum:
           type: http
-          url: https://gh-proxy.org/github.com/GoogleCloudPlatform/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{trimV .Version}}_checksums.txt
+          url: https://gh-proxy.org/github.com/gke-labs/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{trimV .Version}}_checksums.txt
           asset: kubectl-ai_{{trimV .Version}}_checksums.txt
           algorithm: sha256
         overrides:
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/GoogleCloudPlatform/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{.OS}}_{{.Arch}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/gke-labs/kubectl-ai/releases/download/{{.Version}}/kubectl-ai_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
