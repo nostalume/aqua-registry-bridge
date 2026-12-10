@@ -1,26 +1,49 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - name: concourse/concourse/fly
-    type: http
-    url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+    type: github_release
     repo_owner: concourse
     repo_name: concourse
-    asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-    format: tgz
     description: Concourse is a container-based continuous thing-doer written in Go
-    overrides:
-      - goos: windows
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 7.14.0")
         type: http
         url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-        format: zip
-    supported_envs:
-      - darwin
-      - amd64
-    rosetta2: true
-    checksum:
-      type: http
-      url: "{{.AssetURL}}.sha1"
-      asset: "{{.Asset}}.sha1"
-      algorithm: sha1
+        asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tgz
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - amd64
+        rosetta2: true
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha1"
+          asset: "{{.Asset}}.sha1"
+          algorithm: sha1
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tgz
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - linux
+          - windows/amd64
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha1"
+          asset: "{{.Asset}}.sha1"
+          algorithm: sha1
     files:
       - name: fly

@@ -40086,27 +40086,50 @@ packages:
         checksum: ^(\b[A-Fa-f0-9]{40}\b)
         file: "^\\b[A-Fa-f0-9]{40}\\b\\s+(\\S+)$"
   - name: concourse/concourse/fly
-    type: http
-    url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+    type: github_release
     repo_owner: concourse
     repo_name: concourse
-    asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-    format: tgz
     description: Concourse is a container-based continuous thing-doer written in Go
-    overrides:
-      - goos: windows
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 7.14.0")
         type: http
         url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-        format: zip
-    supported_envs:
-      - darwin
-      - amd64
-    rosetta2: true
-    checksum:
-      type: http
-      url: "{{.AssetURL}}.sha1"
-      asset: "{{.Asset}}.sha1"
-      algorithm: sha1
+        asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tgz
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - amd64
+        rosetta2: true
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha1"
+          asset: "{{.Asset}}.sha1"
+          algorithm: sha1
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tgz
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/concourse/concourse/releases/download/{{.Version}}/fly-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - linux
+          - windows/amd64
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha1"
+          asset: "{{.Asset}}.sha1"
+          algorithm: sha1
     files:
       - name: fly
   - name: connectrpc/connect-go/protoc-gen-connect-go
@@ -49871,6 +49894,52 @@ packages:
       - linux
       - amd64
     asset: earthly-{{.OS}}-{{.Arch}}
+  - type: github_release
+    repo_owner: easyp-tech
+    repo_name: easyp
+    description: "Protocol Buffers CLI: lint, breaking-change detection, code generation and package management"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.7.0")
+        no_asset: true
+      - version_constraint: semver("<= 0.17.0")
+        type: http
+        url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: easyp
+            src: "{{.AssetWithoutExt}}/easyp"
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-checksums.txt
+          asset: easyp-{{trimV .Version}}-checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: easyp
+            src: "{{.AssetWithoutExt}}/easyp"
+          - name: easyp-mcp
+            src: "{{.AssetWithoutExt}}/easyp-mcp"
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-checksums.txt
+          asset: easyp-{{trimV .Version}}-checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/easyp-tech/easyp/releases/download/{{.Version}}/easyp-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
   - type: github_release
     repo_owner: ebi-yade
     repo_name: ecresolve
@@ -94946,6 +95015,38 @@ packages:
           amd64: x86_64
         supported_envs:
           - linux/amd64
+  - type: github_release
+    repo_owner: netbirdio
+    repo_name: netbird
+    description: Connect devices in a secure peer-to-peer network using WireGuard
+    version_filter: not (Version matches "-")
+    files:
+      - name: netbird
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.5.1")
+        no_asset: true
+      - version_constraint: semver("<= 0.53.0")
+        type: http
+        url: https://gh-proxy.org/github.com/netbirdio/netbird/releases/download/{{.Version}}/netbird_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: netbird_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/netbirdio/netbird/releases/download/{{.Version}}/netbird_{{trimV .Version}}_checksums.txt
+          asset: netbird_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/netbirdio/netbird/releases/download/{{.Version}}/netbird_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: netbird_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/netbirdio/netbird/releases/download/{{.Version}}/netbird_{{trimV .Version}}_checksums.txt
+          asset: netbird_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
   - type: http
     url: https://gh-proxy.org/github.com/newrelic/newrelic-cli/releases/download/{{.Version}}/newrelic-cli_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
     repo_owner: newrelic
