@@ -4105,6 +4105,26 @@ packages:
         src: "{{.AssetWithoutExt}}/bin/git-issue"
     version_constraint: "false"
     version_overrides:
+      - version_constraint: semver("< 0.7.0")
+        type: http
+        url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/git-native-issuez-{{trimV .Version}}-full-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: git-native-issuez-{{trimV .Version}}-full-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/git-native-issuez-{{trimV .Version}}-full-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/git-native-issuez-{{trimV .Version}}-full-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -4125,6 +4145,16 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/git-native-issuez-{{trimV .Version}}-full-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
+        cosign:
+          bundle:
+            type: http
+            url: https://gh-proxy.org/github.com/EuroZig/git-native-issuez/releases/download/{{.Version}}/packslip.sigstore.json
+            asset: packslip.sigstore.json
+          opts:
+            - --certificate-identity
+            - https://gh-proxy.org/github.com/EuroZig/git-native-issuez/.github/workflows/release.yml@refs/tags/{{.Version}}
+            - --certificate-oidc-issuer
+            - https://token.actions.githubusercontent.com
   - type: github_release
     repo_owner: F1bonacc1
     repo_name: process-compose
@@ -40132,6 +40162,87 @@ packages:
           algorithm: sha1
     files:
       - name: fly
+  - type: github_release
+    repo_owner: conn3xorg
+    repo_name: conn3x
+    description: One binary to provision and configure your infrastructure
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 0.7.0")
+        type: http
+        url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/conn3xorg/conn3x/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("< 0.10.0")
+        type: http
+        url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/conn3xorg/conn3x/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        github_artifact_attestations:
+          signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/conn3xorg/conn3x/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        github_artifact_attestations:
+          signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/conn3xorg/conn3x/releases/download/{{.Version}}/conn3x_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - name: connectrpc/connect-go/protoc-gen-connect-go
     search_words:
       - bufbuild
@@ -46925,6 +47036,18 @@ packages:
         no_asset: true
       - version_constraint: semver("<= 2.7.1")
         no_asset: true
+      - version_constraint: semver("<= 3.1.3")
+        type: http
+        url: https://gh-proxy.org/github.com/distribution/distribution/releases/download/{{.Version}}/registry_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: registry_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        supported_envs:
+          - linux
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/distribution/distribution/releases/download/{{.Version}}/registry_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -46937,6 +47060,20 @@ packages:
           algorithm: sha256
         supported_envs:
           - linux
+        cosign:
+          bundle:
+            type: http
+            url: https://gh-proxy.org/github.com/distribution/distribution/releases/download/{{.Version}}/registry_{{trimV .Version}}_{{.OS}}_{{.Arch}}.sigstore.json
+            asset: registry_{{trimV .Version}}_{{.OS}}_{{.Arch}}.sigstore.json
+          opts:
+            - --certificate-identity-regexp
+            - ^https://github\.com/docker/github-builder/\.github/workflows/bake\.yml@ # sha pinned
+            - --certificate-oidc-issuer
+            - https://token.actions.githubusercontent.com
+            - --certificate-github-workflow-repository
+            - distribution/distribution
+            - --certificate-github-workflow-ref
+            - refs/tags/{{.Version}}
   - type: github_release
     repo_owner: dlvhdr
     repo_name: diffnav
@@ -54246,7 +54383,7 @@ packages:
               - fluxcd/flux2
               - --certificate-github-workflow-ref
               - refs/tags/{{.Version}}
-      - version_constraint: "true"
+      - version_constraint: semver("<= 2.9.6")
         type: http
         url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
         asset: flux_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -54273,6 +54410,41 @@ packages:
               - https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_checksums.txt.sig
               - --certificate
               - https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_checksums.txt.pem
+              - --certificate-github-workflow-repository
+              - fluxcd/flux2
+              - --certificate-github-workflow-ref
+              - refs/tags/{{.Version}}
+        slsa_provenance:
+          type: http
+          url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/provenance.intoto.jsonl
+          asset: provenance.intoto.jsonl
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: flux_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+        files:
+          - name: flux
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_checksums.txt
+          asset: flux_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/fluxcd/flux2/releases/download/{{.Version}}/flux_{{trimV .Version}}_checksums.txt.sigstore.json
+              asset: flux_{{trimV .Version}}_checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/fluxcd/flux2/.github/workflows/release.yaml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
               - --certificate-github-workflow-repository
               - fluxcd/flux2
               - --certificate-github-workflow-ref
@@ -90243,6 +90415,21 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+      - version_constraint: semver("< 1.27.0")
+        type: http
+        url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -90253,6 +90440,16 @@ packages:
           url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/miniscruff/changie/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: windows
             type: http
@@ -95419,6 +95616,74 @@ packages:
         src: Payload/usr/local/bin/mist
     supported_envs:
       - darwin
+  - type: github_release
+    repo_owner: nitaking
+    repo_name: azlogtail
+    description: Terminal log viewer for Azure Container Apps, Jobs, and App Service
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.2.0")
+        type: http
+        url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/acalog_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: acalog_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: azlogtail
+            src: acalog
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.6.0")
+        type: http
+        url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/acatail_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: acatail_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: azlogtail
+            src: acatail
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.8.0")
+        type: http
+        url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/azlogtail_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: azlogtail_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/azlogtail_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: azlogtail_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: azlogtail
+          - name: atail
+            src: bin/atail
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nitaking/azlogtail/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
   - type: github_release
     repo_owner: nklmilojevic
     repo_name: sofka
@@ -111968,6 +112233,36 @@ packages:
         supported_envs:
           - linux
           - darwin/arm64
+  - type: github_release
+    repo_owner: sattyamjjain
+    repo_name: agent-audit-kit
+    description: Security scanner for MCP-connected AI agent pipelines
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 0.7.0")
+        no_asset: true
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/releases/download/{{.Version}}/agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: aak
+            src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/aak
+          - name: agent-audit-kit
+            src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/agent-audit-kit
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/releases/download/{{.Version}}/agent-audit-kit_{{trimV .Version}}_checksums.txt
+          asset: agent-audit-kit_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: sattyamjjain/agent-audit-kit/.github/workflows/build-and-attest.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/releases/download/{{.Version}}/agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - type: github_release
     repo_owner: saucelabs
     repo_name: forwarder

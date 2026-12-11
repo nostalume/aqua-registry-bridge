@@ -65,6 +65,21 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+      - version_constraint: semver("< 1.27.0")
+        type: http
+        url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/changie_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -75,6 +90,16 @@ packages:
           url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/miniscruff/changie/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/miniscruff/changie/.github/workflows/release.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: windows
             type: http
