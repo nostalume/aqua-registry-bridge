@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: neves
+    repo_name: boci
+    description: A fast Bun drop-in replacement for the OCI CLI
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.0.1"
+        type: http
+        url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+        asset: boci-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+        asset: boci-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+        github_artifact_attestations:
+          signer_workflow: neves/boci/.github/workflows/release.yml
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+            variants:
+              - key: libc
+                value: glibc
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}-musl
+            asset: boci-{{.OS}}-{{.Arch}}-musl
+            variants:
+              - key: libc
+                value: musl

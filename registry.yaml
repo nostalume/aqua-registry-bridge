@@ -4886,6 +4886,60 @@ packages:
         asset: mkcert-{{.Version}}-{{.OS}}-{{.Arch}}
         format: raw
   - type: github_release
+    repo_owner: Flurit
+    repo_name: applygate
+    description: Allow, ask or block hook for AI coding agents, with a Terraform plan check
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.1.4")
+        type: http
+        url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/seatbelt_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: seatbelt_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: seatbelt
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity-regexp
+              - "^https://github\\.com/Flurit/seatbelt/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/applygate_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: applygate_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity-regexp
+              - "^https://github\\.com/Flurit/applygate/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/Flurit/applygate/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        supported_envs:
+          - linux
+          - darwin
+  - type: github_release
     repo_owner: Fusion
     repo_name: gogo
     description: This is not a package manager
@@ -95277,6 +95331,49 @@ packages:
           url: https://gh-proxy.org/github.com/netbirdio/netbird/releases/download/{{.Version}}/netbird_{{trimV .Version}}_checksums.txt
           asset: netbird_{{trimV .Version}}_checksums.txt
           algorithm: sha256
+  - type: github_release
+    repo_owner: neves
+    repo_name: boci
+    description: A fast Bun drop-in replacement for the OCI CLI
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.0.1"
+        type: http
+        url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+        asset: boci-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+        asset: boci-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+        github_artifact_attestations:
+          signer_workflow: neves/boci/.github/workflows/release.yml
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}
+            variants:
+              - key: libc
+                value: glibc
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/neves/boci/releases/download/{{.Version}}/boci-{{.OS}}-{{.Arch}}-musl
+            asset: boci-{{.OS}}-{{.Arch}}-musl
+            variants:
+              - key: libc
+                value: musl
   - type: http
     url: https://gh-proxy.org/github.com/newrelic/newrelic-cli/releases/download/{{.Version}}/newrelic-cli_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
     repo_owner: newrelic
