@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: Mattbusel
+    repo_name: throng
+    description: Run a swarm of coding agents and keep only changes that pass your build and tests
+    files:
+      - name: throng
+        src: "{{.AssetWithoutExt}}/throng"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.2.1"
+        type: http
+        url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: zip
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: tar.gz
+        supported_envs:
+          - linux
+          - windows
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows

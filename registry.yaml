@@ -5709,6 +5709,44 @@ packages:
             url: https://storage.googleapis.com/cloudsql-proxy/{{.Version}}/cloud_sql_proxy_x64.exe
   - type: github_release
     repo_owner: GoogleCloudPlatform
+    repo_name: khi
+    description: A log viewer for Kubernetes troubleshooting
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.49.0"
+        type: http
+        url: https://gh-proxy.org/github.com/GoogleCloudPlatform/khi/releases/download/{{.Version}}/khi-0_49_0-{{.Arch}}-{{.OS}}
+        asset: khi-0_49_0-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: Version == "v0.49.1"
+        type: http
+        url: https://gh-proxy.org/github.com/GoogleCloudPlatform/khi/releases/download/{{.Version}}/khi-{{trimV .Version}}-{{.Arch}}-{{.OS}}
+        asset: khi-{{trimV .Version}}-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.48.4")
+        no_asset: true
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/GoogleCloudPlatform/khi/releases/download/{{.Version}}/khi-{{.OS}}-{{.Arch}}
+        asset: khi-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+  - type: github_release
+    repo_owner: GoogleCloudPlatform
     repo_name: terraformer
     description: CLI tool to generate terraform files from existing infrastructure (reverse Terraform). Infrastructure to Code
     version_constraint: "false"
@@ -8393,6 +8431,63 @@ packages:
           - darwin
           - windows
           - amd64
+  - type: github_release
+    repo_owner: Mattbusel
+    repo_name: throng
+    description: Run a swarm of coding agents and keep only changes that pass your build and tests
+    files:
+      - name: throng
+        src: "{{.AssetWithoutExt}}/throng"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.2.1"
+        type: http
+        url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: zip
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: tar.gz
+        supported_envs:
+          - linux
+          - windows
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: throng-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/Mattbusel/throng/releases/download/{{.Version}}/throng-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows
   - type: github_release
     repo_owner: Mattbusel
     repo_name: tokenviz
@@ -20730,6 +20825,15 @@ packages:
         supported_envs:
           - linux
           - darwin
+      - version_constraint: semver("<= 0.32.2")
+        type: http
+        url: https://gh-proxy.org/github.com/apple/pkl/releases/download/{{.Version}}/pkl-{{.OS}}-{{.Arch}}
+        asset: pkl-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          arm64: aarch64
+          darwin: macos
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/apple/pkl/releases/download/{{.Version}}/pkl-{{.OS}}-{{.Arch}}
@@ -20739,6 +20843,10 @@ packages:
         replacements:
           arm64: aarch64
           darwin: macos
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows
   - name: apple/pkl-go/pkl-gen-go
     type: github_release
     repo_owner: apple
@@ -65802,43 +65910,6 @@ packages:
           - linux/amd64
           - windows/amd64
   - type: github_release
-    repo_owner: h5i-dev
-    repo_name: h5i
-    description: An Axum-based Rust web framework with Lean 4-verifiable application kernels that run on servers, bare-metal embedded devices, and GPUs, plus integrated security testing
-    version_constraint: "false"
-    version_overrides:
-      - version_constraint: "true"
-        type: http
-        url: https://gh-proxy.org/github.com/h5i-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.gz
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          arm64: aarch64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-        checksum:
-          type: http
-          url: "{{.AssetURL}}.sha256"
-          asset: "{{.Asset}}.sha256"
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/h5i-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              amd64: amd64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/h5i-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-        supported_envs:
-          - linux
-          - darwin/arm64
-          - windows/amd64
-  - type: github_release
     repo_owner: hadolint
     repo_name: hadolint
     description: Dockerfile linter, validate inline bash, written in Haskell
@@ -94206,6 +94277,41 @@ packages:
             format: zip
   - type: github_release
     repo_owner: nao1215
+    repo_name: gomagi
+    description: Fast mutation testing for Go, built to run on every pull request
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity-regexp
+              - "^https://github\\.com/nao1215/gomagi/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        slsa_provenance:
+          type: http
+          url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/multiple.intoto.jsonl
+          asset: multiple.intoto.jsonl
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
+    repo_owner: nao1215
     repo_name: gup
     description: 'gup - Update binaries installed by "go install" with goroutines'
     version_constraint: "false"
@@ -96100,6 +96206,45 @@ packages:
           url: https://gh-proxy.org/github.com/noborus/xlsxsql/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+  - type: github_release
+    repo_owner: nocompiler-dev
+    repo_name: h5i
+    aliases:
+      - name: h5i-dev/h5i
+    description: An Axum-based Rust web framework with Lean 4-verifiable application kernels that run on servers, bare-metal embedded devices, and GPUs, plus integrated security testing
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/nocompiler-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/nocompiler-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/nocompiler-dev/h5i/releases/download/{{.Version}}/h5i-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
   - type: http
     repo_owner: nodejs
     repo_name: node
@@ -112386,6 +112531,16 @@ packages:
           url: https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/releases/download/{{.Version}}/agent-audit-kit_{{trimV .Version}}_checksums.txt
           asset: agent-audit-kit_{{trimV .Version}}_checksums.txt
           algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/releases/download/{{.Version}}/agent-audit-kit_{{trimV .Version}}_checksums.txt.sigstore.json
+              asset: agent-audit-kit_{{trimV .Version}}_checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/sattyamjjain/agent-audit-kit/.github/workflows/release.yml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         github_artifact_attestations:
           signer_workflow: sattyamjjain/agent-audit-kit/.github/workflows/build-and-attest.yml
         overrides:
@@ -123174,15 +123329,15 @@ packages:
           asset: ghcp_{{trimV .Version}}_checksums.txt
           algorithm: sha256
           cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/suzuki-shunsuke/ghcp/releases/download/{{.Version}}/ghcp_{{trimV .Version}}_checksums.txt.sigstore.json
+              asset: ghcp_{{trimV .Version}}_checksums.txt.sigstore.json
             opts:
               - --certificate-identity-regexp
               - "https://github\\.com/suzuki-shunsuke/go-release-workflow/\\.github/workflows/release\\.yaml@.*"
               - --certificate-oidc-issuer
               - "https://token.actions.githubusercontent.com"
-              - --signature
-              - https://gh-proxy.org/github.com/suzuki-shunsuke/ghcp/releases/download/{{.Version}}/ghcp_{{trimV .Version}}_checksums.txt.sig
-              - --certificate
-              - https://gh-proxy.org/github.com/suzuki-shunsuke/ghcp/releases/download/{{.Version}}/ghcp_{{trimV .Version}}_checksums.txt.pem
               - --certificate-github-workflow-repository
               - suzuki-shunsuke/ghcp
               - --certificate-github-workflow-ref

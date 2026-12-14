@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: nao1215
+    repo_name: gomagi
+    description: Fast mutation testing for Go, built to run on every pull request
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity-regexp
+              - "^https://github\\.com/nao1215/gomagi/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+        slsa_provenance:
+          type: http
+          url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/multiple.intoto.jsonl
+          asset: multiple.intoto.jsonl
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/nao1215/gomagi/releases/download/{{.Version}}/gomagi_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
