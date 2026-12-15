@@ -43,6 +43,21 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-{{.Arch}}-{{.OS}}.exe.{{.Format}}
             asset: codex-{{.Arch}}-{{.OS}}.exe.{{.Format}}
+      - version_constraint: semver("< 0.155.0")
+        type: http
+        url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        files:
+          - name: codex
+            src: bin/codex
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -58,3 +73,17 @@ packages:
           darwin: apple-darwin
           linux: unknown-linux-musl
           windows: pc-windows-msvc
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+            cosign:
+              bundle:
+                type: http
+                url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/{{.Asset}}.sigstore
+                asset: "{{.Asset}}.sigstore"
+              opts:
+                - --certificate-identity
+                - https://gh-proxy.org/github.com/openai/codex/.github/workflows/rust-release.yml@refs/tags/{{.Version}}
+                - --certificate-oidc-issuer
+                - https://token.actions.githubusercontent.com

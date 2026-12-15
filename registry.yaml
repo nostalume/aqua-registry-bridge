@@ -822,6 +822,36 @@ packages:
             url: https://gh-proxy.org/github.com/Automattic/harper/releases/download/{{.Version}}/harper-ls-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
   - type: github_release
+    repo_owner: Autotouch-AI
+    repo_name: autotouch-go
+    description: Official Go SDK and CLI for the Autotouch AI REST API
+    link: https://www.autotouch.ai
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.1.0")
+        no_asset: true
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/Autotouch-AI/autotouch-go/releases/download/{{.Version}}/autotouch_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: autotouch_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: autotouch
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/Autotouch-AI/autotouch-go/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/Autotouch-AI/autotouch-go/releases/download/{{.Version}}/autotouch_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin/arm64
+          - linux/amd64
+          - windows
+  - type: github_release
     repo_owner: AvitalTamir
     repo_name: cyphernetes
     description: A Kubernetes Query Language
@@ -28626,64 +28656,143 @@ packages:
           windows: win32
         github_artifact_attestations:
           signer_workflow: biomejs/biome/.github/workflows/release.yml
-  - type: http
-    url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+  - type: github_release
     repo_owner: birdayz
     repo_name: kaf
-    description: Modern CLI for Apache Kafka, written in Go
-    asset: kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-    format: tar.gz
-    replacements:
-      amd64: x86_64
-      darwin: Darwin
-      linux: Linux
-      windows: Windows
-    checksum:
-      type: http
-      url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
-      asset: checksums.txt
-      algorithm: sha256
-    version_constraint: semver(">= 0.2.6")
+    description: CLI and terminal UI for Apache Kafka and Redpanda. No JVM required
+    version_constraint: "false"
     version_overrides:
-      - version_constraint: semver(">= 0.2.5")
-        type: http
-        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_.{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        asset: kaf_.{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        checksum:
-          enabled: false
-      - version_constraint: semver(">= 0.2.4")
-        type: http
-        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{.OS}}_{{.Arch}}.{{.Format}}
-        asset: kaf_{{.OS}}_{{.Arch}}.{{.Format}}
-      - version_constraint: semver(">= 0.1.44")
+      - version_constraint: Version == "v0.1.16"
+        no_asset: true
+      - version_constraint: Version == "v0.1.43"
         type: http
         url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-      - version_constraint: semver(">= 0.1.43")
-        type: http
-        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        supported_envs:
-          - darwin
-          - linux
-          - amd64
+        asset: kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
         rosetta2: true
-      - version_constraint: semver(">= 0.1.6")
-        type: http
-        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        supported_envs:
-          - darwin
-          - amd64
-        rosetta2: true
-      - version_constraint: semver("< 0.1.6")
-        type: http
-        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        windows_arm_emulation: true
         replacements:
           amd64: x86_64
           darwin: Darwin
           linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+      - version_constraint: Version == "v0.2.4"
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+      - version_constraint: Version == "v0.2.5"
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_.{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_.{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          # The checksum file lists "kaf_ 0.2.5_..." but the assets are named "kaf_.0.2.5_..."
+          enabled: false
+      - version_constraint: semver("<= 0.1.5")
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        rosetta2: true
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
         supported_envs:
           - linux/amd64
           - darwin
+      - version_constraint: semver("<= 0.1.42")
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
         rosetta2: true
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.2.14")
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: kaf_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity-regexp
+              - "^https://github\\.com/birdayz/kaf/\\.github/workflows/.+\\.ya?ml@refs/tags/\\Q{{.Version}}\\E$"
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/SHA256SUMS.sigstore.json
+              asset: SHA256SUMS.sigstore.json
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{.Version}}_{{.OS}}_universal.{{.Format}}
+            asset: kaf_{{.Version}}_{{.OS}}_universal.{{.Format}}
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/birdayz/kaf/releases/download/{{.Version}}/kaf_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - type: github_release
     repo_owner: bitnami
     repo_name: charts-syncer
@@ -83253,7 +83362,7 @@ packages:
           - darwin
           - windows
           - amd64
-      - version_constraint: "true"
+      - version_constraint: semver("< 1.0.0-rc.0")
         type: http
         url: https://gh-proxy.org/github.com/kubevirt/kubevirt/releases/download/{{.Version}}/virtctl-{{.Version}}-{{.OS}}-{{.Arch}}
         asset: virtctl-{{.Version}}-{{.OS}}-{{.Arch}}
@@ -83264,6 +83373,12 @@ packages:
           - darwin
           - windows
           - amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/kubevirt/kubevirt/releases/download/{{.Version}}/virtctl-{{.Version}}-{{.OS}}-{{.Arch}}
+        asset: virtctl-{{.Version}}-{{.OS}}-{{.Arch}}
+        format: raw
+        windows_arm_emulation: true
   - type: github_release
     repo_owner: kubewarden
     repo_name: kwctl
@@ -98365,6 +98480,21 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-{{.Arch}}-{{.OS}}.exe.{{.Format}}
             asset: codex-{{.Arch}}-{{.OS}}.exe.{{.Format}}
+      - version_constraint: semver("< 0.155.0")
+        type: http
+        url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        files:
+          - name: codex
+            src: bin/codex
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -98380,6 +98510,20 @@ packages:
           darwin: apple-darwin
           linux: unknown-linux-musl
           windows: pc-windows-msvc
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/codex-package-{{.Arch}}-{{.OS}}.{{.Format}}
+            cosign:
+              bundle:
+                type: http
+                url: https://gh-proxy.org/github.com/openai/codex/releases/download/{{.Version}}/{{.Asset}}.sigstore
+                asset: "{{.Asset}}.sigstore"
+              opts:
+                - --certificate-identity
+                - https://gh-proxy.org/github.com/openai/codex/.github/workflows/rust-release.yml@refs/tags/{{.Version}}
+                - --certificate-oidc-issuer
+                - https://token.actions.githubusercontent.com
   - type: http
     url: https://gh-proxy.org/github.com/openai/tart/releases/download/{{.Version}}/tart.tar.gz
     repo_owner: openai
@@ -103872,6 +104016,31 @@ packages:
       - name: plum
         src: "{{.AssetWithoutExt}}/plum"
     version_overrides:
+      - version_constraint: semver("< 2.5.0")
+        type: http
+        url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-universal.{{.Format}}
+        asset: plum-{{trimV .Version}}-{{.OS}}-universal.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            asset: plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+            asset: plum-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        github_artifact_attestations:
+          signer_workflow: plumlang/plumlang/.github/workflows/release.yml
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/plum-{{trimV .Version}}-{{.OS}}-universal.{{.Format}}
@@ -103885,6 +104054,16 @@ packages:
           url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/SHA256SUMS
           asset: SHA256SUMS
           algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/plumlang/plumlang/releases/download/{{.Version}}/SHA256SUMS.sigstore.json
+              asset: SHA256SUMS.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/plumlang/plumlang/.github/workflows/release.yml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: linux
             type: http
