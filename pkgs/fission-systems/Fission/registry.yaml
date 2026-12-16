@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: fission-systems
+    repo_name: Fission
+    description: Agent-first binary analysis and decompilation CLI
+    version_filter: not (Version startsWith "assets-")
+    files:
+      - name: fission_cli
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.2.3")
+        type: http
+        url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: fission-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+          darwin: macos
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.OS}}-{{.Arch}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - linux/amd64
+          - darwin/arm64
+          - windows/amd64
+      - version_constraint: semver("< 0.4.0")
+        type: http
+        url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fission-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: fission_cli
+            src: "{{.AssetWithoutExt}}/bin/fission_cli"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: fission-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: fission_cli
+            src: "{{.AssetWithoutExt}}/bin/fission_cli"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/fission-systems/Fission/releases/download/{{.Version}}/fission-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+        github_artifact_attestations:
+          signer_workflow: fission-systems/Fission/.github/workflows/release-tag.yml
