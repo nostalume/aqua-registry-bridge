@@ -49397,6 +49397,49 @@ packages:
         supported_envs:
           - darwin
           - amd64
+  - type: github_release
+    repo_owner: dspv
+    repo_name: caprock
+    description: Dashboard for Claude Code and other coding agents - live sessions and their cost
+    files:
+      - name: caprock
+      - name: caprock-hook
+      - name: caprock-pty-host
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 0.103.0")
+        type: http
+        url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: caprock
+          - name: caprock-hook
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - type: http
     url: https://gh-proxy.org/github.com/dstotijn/hetty/releases/download/{{.Version}}/hetty_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
     repo_owner: dstotijn
@@ -64442,6 +64485,34 @@ packages:
           signer_workflow: graelo/pumas/.github/workflows/release.yml
   - type: github_release
     repo_owner: grafana-cold-storage
+    repo_name: grafanactl
+    aliases:
+      - name: grafana/grafanactl
+    description: The Grafana CLI. Command-line tool designed to simplify interaction with Grafana resources
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/grafana-cold-storage/grafanactl/releases/download/{{.Version}}/grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/grafana-cold-storage/grafanactl/releases/download/{{.Version}}/grafanactl_checksums.txt
+          asset: grafanactl_checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/grafana-cold-storage/grafanactl/releases/download/{{.Version}}/grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
+    repo_owner: grafana-cold-storage
     repo_name: grizzly
     aliases:
       - name: grafana/grizzly
@@ -64634,32 +64705,6 @@ packages:
       - darwin
       - linux
       - amd64
-  - type: github_release
-    repo_owner: grafana
-    repo_name: grafanactl
-    description: The Grafana CLI. Command-line tool designed to simplify interaction with Grafana resources
-    version_constraint: "false"
-    version_overrides:
-      - version_constraint: "true"
-        type: http
-        url: https://gh-proxy.org/github.com/grafana/grafanactl/releases/download/{{.Version}}/grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
-        asset: grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
-        format: tar.gz
-        replacements:
-          amd64: x86_64
-          darwin: Darwin
-          linux: Linux
-          windows: Windows
-        checksum:
-          type: http
-          url: https://gh-proxy.org/github.com/grafana/grafanactl/releases/download/{{.Version}}/grafanactl_checksums.txt
-          asset: grafanactl_checksums.txt
-          algorithm: sha256
-        overrides:
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/grafana/grafanactl/releases/download/{{.Version}}/grafanactl_{{.OS}}_{{.Arch}}.{{.Format}}
-            format: zip
   - type: github_release
     repo_owner: grafana
     repo_name: jsonnet-language-server
@@ -109556,6 +109601,57 @@ packages:
             url: https://gh-proxy.org/github.com/robinovitch61/kl/releases/download/{{.Version}}/kl_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
             asset: kl_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+  - type: github_release
+    repo_owner: robosled
+    repo_name: robosled
+    description: Memory-aware queue for coding agents' tests and builds on macOS and Linux
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.14.0")
+        type: http
+        url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/coreslot_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: coreslot_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: robosled
+            src: coreslot
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.19.0")
+        type: http
+        url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/coreslot_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: coreslot_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: robosled
+            src: coreslot
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin/arm64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/robosled_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: robosled_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/robosled/robosled/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin/arm64
   - type: http
     url: https://gh-proxy.org/github.com/robscott/kube-capacity/releases/download/{{.Version}}/kube-capacity_{{.Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
     repo_owner: robscott
@@ -115298,6 +115394,56 @@ packages:
       url: https://gh-proxy.org/github.com/showwin/speedtest-go/releases/download/{{.Version}}/checksums.txt
       asset: checksums.txt
       algorithm: sha256
+  - type: github_release
+    repo_owner: shuntman
+    repo_name: shuntman
+    description: Self-hosted GitHub Actions runners for private repos on your own Macs and Linux machines
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.8.0")
+        type: http
+        url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/local-ci-pool_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: shuntman
+            src: pool
+        asset: local-ci-pool_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - darwin
+      - version_constraint: semver("<= 0.9.0")
+        type: http
+        url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/local-ci-pool_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: shuntman
+            src: pool
+        asset: local-ci-pool_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/shuntman_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: shuntman_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/shuntman/shuntman/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
   - type: github_release
     repo_owner: shyiko
     repo_name: kubesec
@@ -135084,6 +135230,42 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/vale-cli/vale/releases/download/{{.Version}}/vale_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+  - type: http
+    repo_owner: valkey-io
+    repo_name: valkey
+    description: A high-performance data structure server
+    version_source: github_tag
+    supported_envs:
+      - linux/amd64
+      - linux/arm64
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: 'Version matches "^[0-9]+[.][0-9]+[.][0-9]+$" && semver(">= 7.2.5") && !(Version in ["7.2.8", "8.0.2", "8.0.8"])'
+        url: https://download.valkey.io/releases/valkey-{{.Version}}-jammy-{{.Arch}}.tar.gz
+        replacements:
+          amd64: x86_64
+        checksum:
+          type: http
+          url: https://download.valkey.io/releases/valkey-{{.Version}}-jammy-{{.Arch}}.tar.gz.sha256
+          algorithm: sha256
+          file_format: regexp
+          pattern:
+            checksum: ^([A-Fa-f0-9]{64})
+        files:
+          - name: valkey-server
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-server
+          - name: valkey-cli
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-cli
+          - name: valkey-benchmark
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-benchmark
+          - name: valkey-check-aof
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-check-aof
+          - name: valkey-check-rdb
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-check-rdb
+          - name: valkey-sentinel
+            src: valkey-{{.Version}}-jammy-{{.Arch}}/bin/valkey-sentinel
+      - version_constraint: "true"
+        no_asset: true
   - type: github_release
     repo_owner: variadico
     repo_name: noti

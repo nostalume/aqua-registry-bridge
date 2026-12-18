@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: dspv
+    repo_name: caprock
+    description: Dashboard for Claude Code and other coding agents - live sessions and their cost
+    files:
+      - name: caprock
+      - name: caprock-hook
+      - name: caprock-pty-host
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("< 0.103.0")
+        type: http
+        url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: caprock
+          - name: caprock-hook
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
