@@ -84,7 +84,7 @@ packages:
           - darwin
           - windows
           - amd64
-      - version_constraint: "true"
+      - version_constraint: semver("<= 1.1.5")
         type: http
         url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
@@ -105,3 +105,45 @@ packages:
           - darwin
           - windows
           - amd64
+      - version_constraint: semver("<= 1.1.10")
+        type: http
+        url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/crate-ci/committed/releases/download/{{.Version}}/committed-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
