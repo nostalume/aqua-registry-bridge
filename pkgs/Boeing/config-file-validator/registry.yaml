@@ -103,7 +103,7 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/validator-v2.2-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip
-      - version_constraint: "true"
+      - version_constraint: semver("<= 2.3.0")
         type: http
         url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/validator-v{{(semver .Version).Major}}.{{(semver .Version).Minor}}-{{.OS}}-{{.Arch}}.{{.Format}}
         asset: validator-v{{(semver .Version).Major}}.{{(semver .Version).Minor}}-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -122,4 +122,26 @@ packages:
           - goos: windows
             type: http
             url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/validator-v{{(semver .Version).Major}}.{{(semver .Version).Minor}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/cfv-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: cfv-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        files:
+          - name: cfv
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        slsa_provenance:
+          type: http
+          url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/multiple.intoto.jsonl
+          asset: multiple.intoto.jsonl
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/Boeing/config-file-validator/releases/download/{{.Version}}/cfv-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip

@@ -39,7 +39,7 @@ packages:
         supported_envs:
           - linux
           - windows/amd64
-      - version_constraint: "true"
+      - version_constraint: semver("<= 0.7.38")
         type: http
         url: https://gh-proxy.org/github.com/timmo001/kestrel/releases/download/{{.Version}}/kestrel-nvr-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
         asset: kestrel-nvr-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -80,3 +80,33 @@ packages:
         supported_envs:
           - linux
           - windows/amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/timmo001/kestrel/releases/download/{{.Version}}/kestrel-nvr-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: kestrel-nvr-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/timmo001/kestrel/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/timmo001/kestrel/releases/download/{{.Version}}/kestrel-nvr-{{trimV .Version}}.sigstore.json
+              asset: kestrel-nvr-{{trimV .Version}}.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/timmo001/kestrel/.github/workflows/build.yml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+        github_artifact_attestations:
+          signer_workflow: timmo001/kestrel/.github/workflows/build.yml
+        files:
+          - name: kestrel
+            src: kestrel-nvr-{{.Version}}-{{.OS}}-{{.Arch}}/bin/kestrel
+        supported_envs:
+          - linux

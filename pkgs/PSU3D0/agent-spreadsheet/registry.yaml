@@ -101,7 +101,7 @@ packages:
           - darwin
           - windows
           - amd64
-      - version_constraint: "true"
+      - version_constraint: semver("<= 0.15.0")
         type: http
         url: https://gh-proxy.org/github.com/PSU3D0/agent-spreadsheet/releases/download/{{.Version}}/agent-spreadsheet-{{.OS}}-{{.Arch}}.{{.Format}}
         asset: agent-spreadsheet-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -125,3 +125,23 @@ packages:
             url: https://gh-proxy.org/github.com/PSU3D0/agent-spreadsheet/releases/download/{{.Version}}/agent-spreadsheet-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip
             replacements: {}
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/PSU3D0/agent-spreadsheet/releases/download/{{.Version}}/agent-spreadsheet-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: agent-spreadsheet-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: agent-spreadsheet
+          - name: asp
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/PSU3D0/agent-spreadsheet/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        supported_envs:
+          - darwin
+          - linux

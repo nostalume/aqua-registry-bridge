@@ -26,8 +26,8 @@ packages:
             format: zip
       - version_constraint: "true"
         type: http
-        url: https://gh-proxy.org/github.com/xo/dbtpl/releases/download/{{.Version}}/xo-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-        asset: xo-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/xo/dbtpl/releases/download/{{.Version}}/dbtpl-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: dbtpl-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
         format: tar.bz2
         windows_arm_emulation: true
         files:
@@ -35,5 +35,5 @@ packages:
         overrides:
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/xo/dbtpl/releases/download/{{.Version}}/xo-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/xo/dbtpl/releases/download/{{.Version}}/dbtpl-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip

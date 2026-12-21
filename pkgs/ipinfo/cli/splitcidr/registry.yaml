@@ -1,26 +1,42 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
-  - type: http
-    url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{trimPrefix "splitcidr-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+  - type: github_release
     name: ipinfo/cli/splitcidr
     repo_owner: ipinfo
     repo_name: cli
     description: Official Command Line Interface for the IPinfo API (IP geolocation and other types of IP data)
-    version_filter: Version startsWith "splitcidr-"
-    supported_envs:
-      - darwin
-      - linux
-      - amd64
-    asset: splitcidr_{{trimPrefix "splitcidr-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+    version_prefix: splitcidr-
+    asset: splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
     format: tar.gz
-    overrides:
-      - goos: windows
-        type: http
-        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{trimPrefix "splitcidr-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        format: zip
-        files:
-          - name: splitcidr
-            src: splitcidr_{{trimPrefix "splitcidr-" .Version}}_{{.OS}}_{{.Arch}}.exe
     files:
       - name: splitcidr
-        src: splitcidr_{{trimPrefix "splitcidr-" .Version}}_{{.OS}}_{{.Arch}}
+        src: splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 1.0.0")
+        type: http
+        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: splitcidr
+            # .exe is appended in the template on purpose. argd fix removes a trailing .exe from files[].src,
+            # but aqua doesn't complete it because src contains dots (the version without the tag prefix).
+            src: splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}{{if eq .GOOS "windows"}}.exe{{end}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - linux
+          - amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/splitcidr_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+            files:
+              - name: splitcidr

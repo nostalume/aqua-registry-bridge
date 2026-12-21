@@ -65,7 +65,7 @@ packages:
           - darwin
           - windows
           - amd64
-      - version_constraint: "true"
+      - version_constraint: semver("<= 1.8.1")
         type: http
         url: https://gh-proxy.org/github.com/helm/chart-releaser/releases/download/{{.Version}}/chart-releaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
         asset: chart-releaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -89,6 +89,31 @@ packages:
               - helm/chart-releaser
               - --certificate-github-workflow-ref
               - refs/tags/{{.Version}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/helm/chart-releaser/releases/download/{{.Version}}/chart-releaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/helm/chart-releaser/releases/download/{{.Version}}/chart-releaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: chart-releaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/helm/chart-releaser/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/helm/chart-releaser/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/helm/chart-releaser/.github/workflows/release.yaml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: windows
             type: http

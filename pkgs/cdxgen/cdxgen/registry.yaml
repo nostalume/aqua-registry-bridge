@@ -44,6 +44,21 @@ packages:
           - linux
           - darwin/arm64
           - windows
+      - version_constraint: semver("<= 13.9.0")
+        type: http
+        url: https://gh-proxy.org/github.com/cdxgen/cdxgen/releases/download/{{.Version}}/cdxgen-{{.OS}}-{{.Arch}}
+        asset: cdxgen-{{.OS}}-{{.Arch}}
+        format: raw
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/cdxgen/cdxgen/releases/download/{{.Version}}/cdxgen-{{.OS}}-{{.Arch}}-musl
+            asset: cdxgen-{{.OS}}-{{.Arch}}-musl
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/cdxgen/cdxgen/releases/download/{{.Version}}/cdxgen-{{.OS}}-{{.Arch}}
@@ -59,3 +74,7 @@ packages:
           url: "{{.AssetURL}}.sha256"
           asset: "{{.Asset}}.sha256"
           algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows

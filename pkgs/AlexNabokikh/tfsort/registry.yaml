@@ -6,6 +6,21 @@ packages:
     description: A CLI utility to sort Terraform variables and outputs
     version_constraint: "false"
     version_overrides:
+      - version_constraint: semver("<= 0.7.1")
+        type: http
+        url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/tfsort_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: tfsort_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/tfsort_{{trimV .Version}}_{{.OS}}_all.{{.Format}}
+            asset: tfsort_{{trimV .Version}}_{{.OS}}_all.{{.Format}}
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/tfsort_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -21,3 +36,7 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/tfsort_{{trimV .Version}}_{{.OS}}_all.{{.Format}}
             asset: tfsort_{{trimV .Version}}_{{.OS}}_all.{{.Format}}
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/AlexNabokikh/tfsort/releases/download/{{.Version}}/tfsort_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip

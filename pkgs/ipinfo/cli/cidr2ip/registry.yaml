@@ -1,26 +1,42 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
-  - type: http
-    url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{trimPrefix "cidr2ip-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+  - type: github_release
     name: ipinfo/cli/cidr2ip
     repo_owner: ipinfo
     repo_name: cli
     description: Official Command Line Interface for the IPinfo API (IP geolocation and other types of IP data)
-    version_filter: Version startsWith "cidr2ip-"
-    supported_envs:
-      - darwin
-      - linux
-      - amd64
-    asset: cidr2ip_{{trimPrefix "cidr2ip-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+    version_prefix: cidr2ip-
+    asset: cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
     format: tar.gz
-    overrides:
-      - goos: windows
-        type: http
-        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{trimPrefix "cidr2ip-" .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
-        format: zip
-        files:
-          - name: cidr2ip
-            src: cidr2ip_{{trimPrefix "cidr2ip-" .Version}}_{{.OS}}_{{.Arch}}.exe
     files:
       - name: cidr2ip
-        src: cidr2ip_{{trimPrefix "cidr2ip-" .Version}}_{{.OS}}_{{.Arch}}
+        src: cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 1.0.0")
+        type: http
+        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: cidr2ip
+            # .exe is appended in the template on purpose. argd fix removes a trailing .exe from files[].src,
+            # but aqua doesn't complete it because src contains dots (the version without the tag prefix).
+            src: cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}{{if eq .GOOS "windows"}}.exe{{end}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+        supported_envs:
+          - darwin
+          - linux
+          - amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ipinfo/cli/releases/download/{{.Version}}/cidr2ip_{{.SemVer}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+            files:
+              - name: cidr2ip

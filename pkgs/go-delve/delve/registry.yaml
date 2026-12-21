@@ -37,6 +37,12 @@ packages:
               - refs/tags/{{.Version}}
         overrides:
           - goos: windows
+            goarch: arm64
+            type: go_install
+            path: github.com/go-delve/delve/cmd/dlv
+            checksum:
+              enabled: false
+          - goos: windows
             type: http
             url: https://gh-proxy.org/github.com/go-delve/delve/releases/download/{{.Version}}/dlv_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip

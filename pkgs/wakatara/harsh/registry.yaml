@@ -43,6 +43,21 @@ packages:
           url: https://gh-proxy.org/github.com/wakatara/harsh/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+      - version_constraint: semver("<= 0.14.5")
+        type: http
+        url: https://gh-proxy.org/github.com/wakatara/harsh/releases/download/{{.Version}}/harsh_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: harsh_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/wakatara/harsh/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/wakatara/harsh/releases/download/{{.Version}}/harsh_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -53,6 +68,9 @@ packages:
           darwin: Darwin
           linux: Linux
           windows: Windows
+        format_overrides:
+          - goos: windows
+            format: zip
         checksum:
           type: http
           url: https://gh-proxy.org/github.com/wakatara/harsh/releases/download/{{.Version}}/checksums.txt

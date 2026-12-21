@@ -16,11 +16,19 @@ packages:
         supported_envs:
           - linux
           - windows
-      - version_constraint: "true"
+      - version_constraint: semver("<= 0.2.25")
         type: http
         url: https://gh-proxy.org/github.com/pluveto/upgit/releases/download/{{.Version}}/upgit_{{.OS}}_{{.Arch}}
         asset: upgit_{{.OS}}_{{.Arch}}
         format: raw
+        replacements:
+          darwin: macos
+          windows: win
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/pluveto/upgit/releases/download/{{.Version}}/upgit_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: upgit_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: zip
         replacements:
           darwin: macos
           windows: win

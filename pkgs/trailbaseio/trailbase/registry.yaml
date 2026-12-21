@@ -66,6 +66,19 @@ packages:
           - darwin
           - windows
           - amd64
+      - version_constraint: semver("<= 0.33.5")
+        type: http
+        url: https://gh-proxy.org/github.com/trailbaseio/trailbase/releases/download/{{.Version}}/trailbase_{{.Version}}_{{.Arch}}_{{.OS}}.{{.Format}}
+        asset: trailbase_{{.Version}}_{{.Arch}}_{{.OS}}.{{.Format}}
+        format: zip
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/trailbaseio/trailbase/releases/download/{{.Version}}/trailbase_{{.Version}}_{{.Arch}}_apple_{{.OS}}.{{.Format}}
+            asset: trailbase_{{.Version}}_{{.Arch}}_apple_{{.OS}}.{{.Format}}
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/trailbaseio/trailbase/releases/download/{{.Version}}/trailbase_{{.Version}}_{{.Arch}}_{{.OS}}.{{.Format}}
@@ -74,6 +87,7 @@ packages:
         windows_arm_emulation: true
         replacements:
           amd64: x86_64
+          arm64: aarch64
         overrides:
           - goos: darwin
             type: http

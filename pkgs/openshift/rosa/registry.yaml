@@ -92,7 +92,7 @@ packages:
               url: https://gh-proxy.org/github.com/openshift/rosa/releases/download/{{.Version}}/{{trimSuffix ".exe" .Asset}}.sha256
               asset: '{{trimSuffix ".exe" .Asset}}.sha256'
               algorithm: sha256
-      - version_constraint: "true"
+      - version_constraint: semver("<= 1.2.64")
         type: http
         url: https://gh-proxy.org/github.com/openshift/rosa/releases/download/{{.Version}}/rosa_{{.OS}}_{{.Arch}}.{{.Format}}
         asset: rosa_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -112,3 +112,13 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/openshift/rosa/releases/download/{{.Version}}/rosa_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/openshift/rosa/releases/download/{{.Version}}/rosa_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: rosa_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: zip
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/openshift/rosa/releases/download/{{.Version}}/rosa_{{trimV .Version}}_SHA256SUMS
+          asset: rosa_{{trimV .Version}}_SHA256SUMS
+          algorithm: sha256

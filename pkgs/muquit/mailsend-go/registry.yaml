@@ -80,7 +80,7 @@ packages:
         files:
           - name: mailsend-go
             src: "{{.AssetWithoutExt}}/mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}"
-      - version_constraint: "true"
+      - version_constraint: semver("<= 1.0.12")
         type: http
         url: https://gh-proxy.org/github.com/muquit/mailsend-go/releases/download/{{.Version}}/mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}.d.{{.Format}}
         asset: mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}.d.{{.Format}}
@@ -99,3 +99,22 @@ packages:
         files:
           - name: mailsend-go
             src: mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/muquit/mailsend-go/releases/download/{{.Version}}/mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}.d.{{.Format}}
+        asset: mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}.d.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/muquit/mailsend-go/releases/download/{{.Version}}/mailsend-go-{{.Version}}-checksums.txt
+          asset: mailsend-go-{{.Version}}-checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/muquit/mailsend-go/releases/download/{{.Version}}/mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}.d.{{.Format}}
+            format: zip
+        files:
+          - name: mailsend-go
+            src: "{{.AssetWithoutExt}}/mailsend-go-{{.Version}}-{{.OS}}-{{.Arch}}"

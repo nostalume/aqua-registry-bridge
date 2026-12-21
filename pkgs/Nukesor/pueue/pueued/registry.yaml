@@ -118,6 +118,22 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/Nukesor/pueue/releases/download/{{.Version}}/pueued-{{.OS}}-{{.Arch}}
             replacements: {}
+      - version_constraint: Version == "v4.0.5"
+        type: http
+        url: https://gh-proxy.org/github.com/Nukesor/pueue/releases/download/{{.Version}}/pueued-{{.Arch}}-{{.OS}}
+        asset: pueued-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        supported_envs:
+          - darwin/arm64
+          - linux
+          - windows
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/Nukesor/pueue/releases/download/{{.Version}}/pueued-{{.Arch}}-{{.OS}}

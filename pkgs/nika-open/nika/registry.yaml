@@ -1,16 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - type: github_release
-    repo_owner: supernovae-st
+    repo_owner: nika-open
     repo_name: nika
+    aliases:
+      - name: supernovae-st/nika
     description: Workflow language and runner for AI jobs - one .nika.yaml file, statically checked before any token is spent, hash-chained run traces
     version_constraint: "false"
     version_overrides:
       - version_constraint: semver("<= 0.80.0-alpha.4")
         no_asset: true
-      - version_constraint: semver("<= 0.104.0")
+      - version_constraint: semver("<= 0.105.0")
         type: http
-        url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         asset: nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -18,15 +20,15 @@ packages:
           darwin: macos
         checksum:
           type: http
-          url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/SHA256SUMS
+          url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/SHA256SUMS
           asset: SHA256SUMS
           algorithm: sha256
         supported_envs:
           - linux
           - darwin
-      - version_constraint: semver("<= 0.105.0")
+      - version_constraint: semver("<= 0.124.4")
         type: http
-        url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         asset: nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -34,17 +36,21 @@ packages:
           darwin: macos
         checksum:
           type: http
-          url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/SHA256SUMS
+          url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/SHA256SUMS
           asset: SHA256SUMS
           algorithm: sha256
-        github_artifact_attestations:
-          signer_workflow: supernovae-st/nika/.github/workflows/release.yml
+        slsa_provenance:
+          type: http
+          url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/multiple.intoto.jsonl
+          asset: multiple.intoto.jsonl
+          source_uri: github.com/supernovae-st/nika
+          source_tag: "-"
         supported_envs:
           - linux
           - darwin
       - version_constraint: "true"
         type: http
-        url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         asset: nika-{{.OS}}-{{.Arch}}-{{trimV .Version}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -52,14 +58,14 @@ packages:
           darwin: macos
         checksum:
           type: http
-          url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/SHA256SUMS
+          url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/SHA256SUMS
           asset: SHA256SUMS
           algorithm: sha256
         github_artifact_attestations:
-          signer_workflow: supernovae-st/nika/.github/workflows/release.yml
+          signer_workflow: nika-open/nika/.github/workflows/release.yml
         slsa_provenance:
           type: http
-          url: https://gh-proxy.org/github.com/supernovae-st/nika/releases/download/{{.Version}}/multiple.intoto.jsonl
+          url: https://gh-proxy.org/github.com/nika-open/nika/releases/download/{{.Version}}/multiple.intoto.jsonl
           asset: multiple.intoto.jsonl
           source_tag: "-"
         supported_envs:

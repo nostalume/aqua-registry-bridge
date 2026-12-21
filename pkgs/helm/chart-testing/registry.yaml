@@ -94,7 +94,7 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
-      - version_constraint: "true"
+      - version_constraint: semver("<= 3.14.0")
         type: http
         url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
         asset: chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -116,6 +116,31 @@ packages:
               - https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/checksums.txt.sig
               - --certificate-github-workflow-repository
               - helm/chart-testing
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: chart-testing_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/helm/chart-testing/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/helm/chart-testing/.github/workflows/release.yaml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: windows
             type: http
