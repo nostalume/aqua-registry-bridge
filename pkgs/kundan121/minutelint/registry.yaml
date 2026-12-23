@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: kundan121
+    repo_name: minutelint
+    description: "Linter for GitHub Actions cost: finds workflow settings that waste CI minutes, fixes timeouts and concurrency, outputs SARIF, runs in pre-commit"
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/kundan121/minutelint/releases/download/{{.Version}}/minutelint_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: minutelint_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kundan121/minutelint/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/kundan121/minutelint/releases/download/{{.Version}}/minutelint_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
