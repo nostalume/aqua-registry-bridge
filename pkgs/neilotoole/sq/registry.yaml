@@ -110,6 +110,24 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
             asset: sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      - version_constraint: semver("<= 0.57.0")
+        type: http
+        url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        replacements:
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/sq-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -123,6 +141,16 @@ packages:
           url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+          cosign:
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/neilotoole/sq/releases/download/{{.Version}}/checksums.txt.sigstore.json
+              asset: checksums.txt.sigstore.json
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/neilotoole/sq/.github/workflows/main.yml@refs/tags/{{.Version}}
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
         overrides:
           - goos: windows
             type: http
