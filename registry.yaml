@@ -33730,6 +33730,43 @@ packages:
             url: https://gh-proxy.org/github.com/carapace-sh/carapace-bin/releases/download/{{.Version}}/carapace-bin_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
   - type: github_release
+    repo_owner: carbium-sh
+    repo_name: carbium-js
+    description: Command line tool for Carbium's Solana RPC, DAS, WebSocket and quote services
+    version_prefix: cli-v
+    files:
+      - name: carbium
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/carbium-sh/carbium-js/releases/download/{{.Version}}/carbium-{{.OS}}-{{.Arch}}
+        asset: carbium-{{.OS}}-{{.Arch}}
+        format: raw
+        replacements:
+          amd64: x64
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/carbium-sh/carbium-js/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: carbium-sh/carbium-js/.github/workflows/release.yml
+        overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/carbium-sh/carbium-js/releases/download/{{.Version}}/carbium-{{.OS}}-{{.Arch}}
+            variants:
+              - key: libc
+                value: glibc
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/carbium-sh/carbium-js/releases/download/{{.Version}}/carbium-{{.OS}}-{{.Arch}}-musl
+            asset: carbium-{{.OS}}-{{.Arch}}-musl
+            variants:
+              - key: libc
+                value: musl
+  - type: github_release
     repo_owner: cargo-bins
     repo_name: cargo-binstall
     description: Binary installation for rust projects
@@ -49730,6 +49767,21 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+      - version_constraint: semver("< 0.202.0")
+        type: http
+        url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -49741,6 +49793,14 @@ packages:
           asset: checksums.txt
           algorithm: sha256
         overrides:
+          - goos: linux
+            type: http
+            url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            minisign:
+              type: http
+              url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/{{.Asset}}.minisig
+              asset: "{{.Asset}}.minisig"
+              public_key: RWTX1RX33pVjQu6PgjfJjd9yG0IAEMskOZbDzsOMugDUiz5sTShBZ1rB
           - goos: windows
             type: http
             url: https://gh-proxy.org/github.com/dspv/caprock/releases/download/{{.Version}}/caprock_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
