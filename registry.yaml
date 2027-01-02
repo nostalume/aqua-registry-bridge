@@ -4055,6 +4055,53 @@ packages:
           - darwin/arm64
           - windows
   - type: github_release
+    repo_owner: EmbedHarbor
+    repo_name: ehbom
+    description: Validate and repair CycloneDX and SPDX SBOMs offline
+    files:
+      - name: ehbom
+        src: ehbom/ehbom
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.1.0-dev.1"
+        type: http
+        url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/ehbom-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: ehbom-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/ehbom-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: ehbom-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/SHA256SUMS
+          asset: SHA256SUMS
+          algorithm: sha256
+          cosign:
+            opts:
+              - --certificate-identity
+              - https://gh-proxy.org/github.com/EmbedHarbor/ehbom/.github/workflows/packages.yml@refs/heads/main
+              - --certificate-oidc-issuer
+              - https://token.actions.githubusercontent.com
+            bundle:
+              type: http
+              url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/SHA256SUMS.sigstore.json
+              asset: SHA256SUMS.sigstore.json
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/EmbedHarbor/ehbom/releases/download/{{.Version}}/ehbom-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
     repo_owner: EnvCLI
     repo_name: EnvCLI
     description: "Don't install Node, Go, ... locally - use containers you define within your project. If you have a new machine / other contributors you just have to install docker and envcli to get started"
@@ -9406,6 +9453,30 @@ packages:
           - windows
           - amd64
   - type: github_release
+    repo_owner: NemesisRE
+    repo_name: ssc
+    description: "SSH Session Console: hosts, patterns and jump hosts in one terminal UI, on top of your existing ssh config"
+    version_filter: not (Version == "preview")
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/NemesisRE/ssc/releases/download/{{.Version}}/ssc_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: ssc_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/NemesisRE/ssc/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/NemesisRE/ssc/releases/download/{{.Version}}/ssc_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+        github_artifact_attestations:
+          signer_workflow: NemesisRE/ssc/.github/workflows/release.yml
+  - type: github_release
     repo_owner: NetApp
     repo_name: trident
     name: NetApp/trident/tridentctl
@@ -12840,6 +12911,37 @@ packages:
           - darwin
           - windows
           - amd64
+  - type: github_release
+    repo_owner: TrueObject
+    repo_name: chsrc
+    description: Change Source everywhere for every software
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.2.5")
+        type: http
+        url: https://gh-proxy.org/github.com/TrueObject/chsrc/releases/download/{{.Version}}/chsrc-{{.Arch}}-{{.OS}}
+        asset: chsrc-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x64
+          arm64: aarch64
+          darwin: macos
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/TrueObject/chsrc/releases/download/{{.Version}}/chsrc-{{.Arch}}-{{.OS}}
+        asset: chsrc-{{.Arch}}-{{.OS}}
+        format: raw
+        replacements:
+          amd64: x64
+          arm64: aarch64
+          darwin: macos
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/TrueObject/chsrc/releases/download/{{.Version}}/chsrc-{{.Arch}}-{{.OS}}
+            replacements:
+              arm64: arm64
   - type: github_release
     repo_owner: Tyrrrz
     repo_name: FFmpegBin
@@ -20992,6 +21094,77 @@ packages:
       - version_constraint: "true"
         no_asset: true
   - type: github_release
+    repo_owner: apenugon
+    repo_name: maraca
+    description: Package manager, formal proof verifier, and MCP server for Rattle and AnTT
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.1.14")
+        type: http
+        url: https://gh-proxy.org/github.com/apenugon/maraca/releases/download/{{.Version}}/maraca-{{.Arch}}-{{.OS}}
+        asset: maraca-{{.Arch}}-{{.OS}}
+        format: raw
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+        supported_envs:
+          - linux/amd64
+          - darwin/arm64
+      - version_constraint: semver("<= 0.1.20")
+        type: http
+        url: https://gh-proxy.org/github.com/apenugon/maraca/releases/download/{{.Version}}/maraca-{{.Arch}}-{{.OS}}
+        asset: maraca-{{.Arch}}-{{.OS}}
+        format: raw
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        supported_envs:
+          - linux/amd64
+          - darwin/arm64
+      - version_constraint: semver("<= 0.1.34")
+        type: http
+        url: https://gh-proxy.org/github.com/apenugon/maraca/releases/download/{{.Version}}/maraca-{{.Arch}}-{{.OS}}
+        asset: maraca-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        supported_envs:
+          - linux/amd64
+          - darwin/arm64
+          - windows/amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/apenugon/maraca/releases/download/{{.Version}}/maraca-{{.Arch}}-{{.OS}}
+        asset: maraca-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: apenugon/maraca/.github/workflows/release-binaries.yml
+        supported_envs:
+          - linux/amd64
+          - darwin/arm64
+          - windows/amd64
+  - type: github_release
     repo_owner: aporia-ai
     repo_name: kubesurvival
     description: Significantly reduce Kubernetes costs by finding the cheapest machine types that can run your workloads
@@ -25336,6 +25509,31 @@ packages:
             url: https://gh-proxy.org/github.com/autobrr/mkbrr/releases/download/{{.Version}}/mkbrr_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
   - type: github_release
+    repo_owner: automatio-co
+    repo_name: cli
+    description: "Command line tool for Automatio: give tasks to an AI agent, search the web, read pages, take screenshots"
+    files:
+      - name: automatio
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/automatio-co/cli/releases/download/{{.Version}}/automatio_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: automatio_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/automatio-co/cli/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: automatio-co/cli/.github/workflows/release.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/automatio-co/cli/releases/download/{{.Version}}/automatio_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
     repo_owner: aws-cloudformation
     repo_name: rain
     description: A development workflow tool for working with AWS CloudFormation
@@ -25854,6 +26052,21 @@ packages:
     version_overrides:
       - version_constraint: semver(">= 0.3.1")
         rosetta2: true
+  - type: github_release
+    repo_owner: awslabs
+    repo_name: diagram-as-code
+    description: Diagram-as-code for AWS architecture
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/awslabs/diagram-as-code/releases/download/{{.Version}}/awsdac-{{.Version}}_{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: awsdac-{{.Version}}_{{.OS}}-{{.Arch}}.{{.Format}}
+        format: zip
+        windows_arm_emulation: true
+        files:
+          - name: awsdac
+            src: dist/awsdac-{{.Version}}_{{.OS}}-{{.Arch}}/awsdac
   - type: github_release
     repo_owner: awslabs
     repo_name: dynein
@@ -31019,6 +31232,78 @@ packages:
           url: https://gh-proxy.org/github.com/boz/kail/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+  - type: github_release
+    repo_owner: br-arruda
+    repo_name: xp-mcp-server
+    description: CLI and local MCP server that keep the backlog of XP work as Markdown files in Git
+    files:
+      - name: xp
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.11.0")
+        type: http
+        url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_checksums.txt
+          asset: xp-mcp-server_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.16.1")
+        type: http
+        url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_checksums.txt
+          asset: xp-mcp-server_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: semver("<= 0.21.0")
+        type: http
+        url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        windows_arm_emulation: true
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_checksums.txt
+          asset: xp-mcp-server_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: br-arruda/xp-mcp-server/.github/workflows/ci.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_checksums.txt
+          asset: xp-mcp-server_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: br-arruda/xp-mcp-server/.github/workflows/ci.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/br-arruda/xp-mcp-server/releases/download/{{.Version}}/xp-mcp-server_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - type: github_release
     repo_owner: br0xen
     repo_name: boltbrowser
@@ -42242,6 +42527,40 @@ packages:
             - ^https://github\.com/cplieger/ci/\.github/workflows/docker-release\.yaml@
             - --certificate-oidc-issuer
             - https://token.actions.githubusercontent.com
+  - name: cpp-linter/clang-tools-static-binaries/clang-format
+    type: github_release
+    repo_owner: cpp-linter
+    repo_name: clang-tools-static-binaries
+    description: Static builds of clang-format, the LLVM formatter for C, C++ and more
+    version_prefix: llvm-
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 23.1.3")
+        type: http
+        url: https://gh-proxy.org/github.com/cpp-linter/clang-tools-static-binaries/releases/download/{{.Version}}/clang-format-{{(semver .SemVer).Major}}_{{.OS}}-{{.Arch}}
+        asset: clang-format-{{(semver .SemVer).Major}}_{{.OS}}-{{.Arch}}
+        format: raw
+        replacements:
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/cpp-linter/clang-tools-static-binaries/releases/download/{{.Version}}/SHA512SUMS
+          asset: SHA512SUMS
+          algorithm: sha512
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/cpp-linter/clang-tools-static-binaries/releases/download/{{.Version}}/clang-format-{{(semver .SemVer).Major}}_{{.OS}}-{{.Arch}}
+        asset: clang-format-{{(semver .SemVer).Major}}_{{.OS}}-{{.Arch}}
+        format: raw
+        replacements:
+          darwin: macos
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/cpp-linter/clang-tools-static-binaries/releases/download/{{.Version}}/SHA512SUMS
+          asset: SHA512SUMS
+          algorithm: sha512
+        github_artifact_attestations:
+          signer_workflow: cpp-linter/clang-tools-static-binaries/.github/workflows/build.yml
   - type: github_release
     repo_owner: crate-ci
     repo_name: committed
@@ -52312,6 +52631,29 @@ packages:
         supported_envs:
           - linux/amd64
           - darwin
+  - type: github_release
+    repo_owner: eruallhigh
+    repo_name: ithildin
+    description: Operational blast-radius analysis and guardrails for Terraform, OpenTofu, and Kubernetes PRs — zero daemon, single binary
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.6.0")
+        no_asset: true
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/eruallhigh/ithildin/releases/download/{{.Version}}/ithildin_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: ithildin_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/eruallhigh/ithildin/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/eruallhigh/ithildin/releases/download/{{.Version}}/ithildin_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
   - type: github_release
     repo_owner: esengine
     repo_name: DeepSeek-Reasonix
@@ -63564,9 +63906,28 @@ packages:
           url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+      - version_constraint: semver("< 0.12.0")
+        type: http
+        url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
       - version_constraint: semver("<= 0.12.1")
         type: http
         url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: crane
+          - name: gcrane
+          - name: krane
         asset: go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -63582,6 +63943,10 @@ packages:
       - version_constraint: semver("<= 0.19.1")
         type: http
         url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: crane
+          - name: gcrane
+          - name: krane
         asset: go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -63601,6 +63966,10 @@ packages:
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/google/go-containerregistry/releases/download/{{.Version}}/go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
+        files:
+          - name: crane
+          - name: gcrane
+          - name: krane
         asset: go-containerregistry_{{.OS}}_{{.Arch}}.{{.Format}}
         format: tar.gz
         replacements:
@@ -79793,6 +80162,107 @@ packages:
         format: raw
         supported_envs:
           - linux
+  - type: github_release
+    repo_owner: kiki-ki
+    repo_name: go-qo
+    description: qo is an interactive TUI tool to query JSON and CSV using SQL
+    files:
+      - name: qo
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.1.3")
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/go-qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: go-qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        files:
+          - name: qo
+            src: go-qo
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/go-qo_{{trimV .Version}}_checksums.txt
+          asset: go-qo_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.1.5")
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/go-qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: go-qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/go-qo_{{trimV .Version}}_checksums.txt
+          asset: go-qo_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 0.5.1")
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/qo_{{trimV .Version}}_checksums.txt
+          asset: qo_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: qo_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/go-qo/releases/download/{{.Version}}/qo_{{trimV .Version}}_checksums.txt
+          asset: qo_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: kiki-ki/go-qo/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin
+  - type: github_release
+    repo_owner: kiki-ki
+    repo_name: katanuki
+    description: A linter that proofreads Japanese text
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.3.0")
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: kiki-ki/katanuki/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.xz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: kiki-ki/katanuki/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin
   - type: http
     name: kiro.dev/kiro-cli
     description: Kiro CLI is an agentic coding tool that lives in your terminal
@@ -87574,6 +88044,44 @@ packages:
           - linux
           - darwin
   - type: github_release
+    repo_owner: lutine-dev
+    repo_name: lutine
+    description: Terraform and OpenTofu plan review CLI for pull requests
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.1.0"
+        type: http
+        url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: lutine-dev/lutine/.github/workflows/release.yml
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/lutine-dev/lutine/releases/download/{{.Version}}/lutine_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
     repo_owner: lxc
     repo_name: incus
     description: Powerful system container and virtual machine manager
@@ -93048,267 +93556,6 @@ packages:
         url: https://gh-proxy.org/github.com/mooltiverse/nyx/releases/download/{{.Version}}/nyx-{{.OS}}-{{.Arch}}
         asset: nyx-{{.OS}}-{{.Arch}}
         format: raw
-  - type: github_release
-    repo_owner: moonrepo
-    repo_name: moon
-    description: A build system and monorepo management tool for the web ecosystem, written in Rust
-    version_constraint: "false"
-    version_overrides:
-      - version_constraint: Version == "@moonrepo/cli@0.12.0"
-        no_asset: true
-      - version_constraint: semver("<= 0.1.0")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
-        version_prefix: "@moonrepo/cli@"
-        asset: moon-{{.Arch}}-{{.OS}}
-        format: raw
-        rosetta2: true
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-gnu
-          windows: pc-windows-msvc
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: semver("<= 0.11.1")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
-        version_prefix: "@moonrepo/cli@"
-        asset: moon-{{.Arch}}-{{.OS}}
-        format: raw
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
-            replacements:
-              arm64: aarch64
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: semver("<= 1.41.8")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
-        asset: moon-{{.Arch}}-{{.OS}}
-        format: raw
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          arm64: aarch64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-      - version_constraint: "true"
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        windows_arm_emulation: true
-        files:
-          - name: moon
-            src: "{{.AssetWithoutExt}}/moon"
-          - name: moonx
-            src: "{{.AssetWithoutExt}}/moonx"
-        replacements:
-          amd64: x86_64
-          arm64: aarch64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-        checksum:
-          type: http
-          url: "{{.AssetURL}}.sha256"
-          asset: "{{.Asset}}.sha256"
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              amd64: amd64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: moon
-              - name: moonx
-        supported_envs:
-          - linux
-          - darwin/arm64
-          - windows/amd64
-  - type: github_release
-    repo_owner: moonrepo
-    repo_name: proto
-    description: A pluggable multi-language version manager
-    version_constraint: "false"
-    version_overrides:
-      - version_constraint: semver("<= 0.8.2")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        files:
-          - name: proto
-            src: "{{.AssetWithoutExt}}/proto"
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-gnu
-          windows: pc-windows-msvc
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              arm64: aarch64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: proto
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: semver("<= 0.14.1")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        files:
-          - name: proto
-            src: "{{.AssetWithoutExt}}/proto"
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-gnu
-          windows: pc-windows-msvc
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              arm64: aarch64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: proto
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: semver("<= 0.20.4")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        files:
-          - name: proto
-            src: "{{.AssetWithoutExt}}/proto"
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-gnu
-          windows: pc-windows-msvc
-        checksum:
-          type: http
-          url: "{{.AssetURL}}.sha256"
-          asset: "{{.Asset}}.sha256"
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              arm64: aarch64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: proto
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: semver("<= 0.24.2")
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        files:
-          - name: proto
-            src: "{{.AssetWithoutExt}}/proto"
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-        checksum:
-          type: http
-          url: "{{.AssetURL}}.sha256"
-          asset: "{{.Asset}}.sha256"
-          algorithm: sha256
-        overrides:
-          - goos: darwin
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            replacements:
-              arm64: aarch64
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: proto
-        supported_envs:
-          - darwin
-          - windows
-          - amd64
-      - version_constraint: "true"
-        type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-        format: tar.xz
-        files:
-          - name: proto
-            src: "{{.AssetWithoutExt}}/proto"
-        windows_arm_emulation: true
-        replacements:
-          amd64: x86_64
-          arm64: aarch64
-          darwin: apple-darwin
-          linux: unknown-linux-musl
-          windows: pc-windows-msvc
-        checksum:
-          type: http
-          url: "{{.AssetURL}}.sha256"
-          asset: "{{.Asset}}.sha256"
-          algorithm: sha256
-        overrides:
-          - goos: windows
-            type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
-            format: zip
-            files:
-              - name: proto
   - type: github_release
     repo_owner: mozilla
     repo_name: grcov
@@ -110483,6 +110730,16 @@ packages:
           url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+      - version_constraint: semver("< 1.18.0")
+        type: http
+        url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/revive_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: revive_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/revive_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -110493,6 +110750,16 @@ packages:
           url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/checksums.txt
           asset: checksums.txt
           algorithm: sha256
+        cosign:
+          bundle:
+            type: http
+            url: https://gh-proxy.org/github.com/revive-lint/revive/releases/download/{{.Version}}/revive.intoto.jsonl
+            asset: revive.intoto.jsonl
+          opts:
+            - --certificate-identity
+            - https://gh-proxy.org/github.com/revive-lint/revive/.github/workflows/release.yml@refs/tags/{{.Version}}
+            - --certificate-oidc-issuer
+            - https://token.actions.githubusercontent.com
   - type: github_release
     repo_owner: reylosql
     repo_name: reylo
@@ -116619,6 +116886,26 @@ packages:
     version_overrides:
       - version_constraint: semver("<= 0.4.1") || Version == "v2.1.0"
         no_asset: true
+      - version_constraint: semver("<= 3.3.3")
+        type: http
+        url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{trimV .Version}}_checksums.txt
+          asset: gomarklint_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -116639,6 +116926,16 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+        cosign:
+          bundle:
+            type: http
+            url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/provenance.sigstore.json
+            asset: provenance.sigstore.json
+          opts:
+            - --certificate-identity
+            - https://gh-proxy.org/github.com/shinagawa-web/gomarklint/.github/workflows/goreleaser.yml@refs/tags/{{.Version}}
+            - --certificate-oidc-issuer
+            - https://token.actions.githubusercontent.com
   - type: github_release
     repo_owner: shini4i
     repo_name: argo-compare
@@ -119268,7 +119565,7 @@ packages:
         supported_envs:
           - linux/amd64
           - darwin/arm64
-      - version_constraint: "true"
+      - version_constraint: semver("<= 0.8.1")
         type: http
         url: https://gh-proxy.org/github.com/smol-machines/smolvm/releases/download/{{.Version}}/smolvm-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
         asset: smolvm-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
@@ -119282,6 +119579,21 @@ packages:
           algorithm: sha256
         supported_envs:
           - linux/amd64
+          - darwin/arm64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/smol-machines/smolvm/releases/download/{{.Version}}/smolvm-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        asset: smolvm-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/smol-machines/smolvm/releases/download/{{.Version}}/checksums.sha256
+          asset: checksums.sha256
+          algorithm: sha256
+        supported_envs:
+          - linux
           - darwin/arm64
   - type: github_release
     repo_owner: smtg-ai
@@ -131770,6 +132082,271 @@ packages:
             url: https://gh-proxy.org/github.com/tinygo-org/tinygo/releases/download/{{.Version}}/tinygo{{trimV .Version}}.{{.OS}}-{{.Arch}}.{{.Format}}
             format: zip
   - type: github_release
+    repo_owner: titon
+    repo_name: moon
+    aliases:
+      - name: moonrepo/moon
+    description: A build system and monorepo management tool for the web ecosystem, written in Rust
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "@moonrepo/cli@0.12.0"
+        no_asset: true
+      - version_constraint: semver("<= 0.1.0")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        version_prefix: "@moonrepo/cli@"
+        asset: moon-{{.Arch}}-{{.OS}}
+        format: raw
+        rosetta2: true
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.11.1")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        version_prefix: "@moonrepo/cli@"
+        asset: moon-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+            replacements:
+              arm64: aarch64
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 1.41.8")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        asset: moon-{{.Arch}}-{{.OS}}
+        format: raw
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        windows_arm_emulation: true
+        files:
+          - name: moon
+            src: "{{.AssetWithoutExt}}/moon"
+          - name: moonx
+            src: "{{.AssetWithoutExt}}/moonx"
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              amd64: amd64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: moon
+              - name: moonx
+        supported_envs:
+          - linux
+          - darwin/arm64
+          - windows/amd64
+  - type: github_release
+    repo_owner: titon
+    repo_name: proto
+    aliases:
+      - name: moonrepo/proto
+    description: A pluggable multi-language version manager
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.8.2")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        files:
+          - name: proto
+            src: "{{.AssetWithoutExt}}/proto"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: proto
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.14.1")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        files:
+          - name: proto
+            src: "{{.AssetWithoutExt}}/proto"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: proto
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.20.4")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        files:
+          - name: proto
+            src: "{{.AssetWithoutExt}}/proto"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-gnu
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: proto
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: semver("<= 0.24.2")
+        type: http
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        files:
+          - name: proto
+            src: "{{.AssetWithoutExt}}/proto"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: darwin
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            replacements:
+              arm64: aarch64
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: proto
+        supported_envs:
+          - darwin
+          - windows
+          - amd64
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        format: tar.xz
+        files:
+          - name: proto
+            src: "{{.AssetWithoutExt}}/proto"
+        windows_arm_emulation: true
+        replacements:
+          amd64: x86_64
+          arm64: aarch64
+          darwin: apple-darwin
+          linux: unknown-linux-musl
+          windows: pc-windows-msvc
+        checksum:
+          type: http
+          url: "{{.AssetURL}}.sha256"
+          asset: "{{.Asset}}.sha256"
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            format: zip
+            files:
+              - name: proto
+  - type: github_release
     repo_owner: tkuchiki
     repo_name: alp
     description: Access Log Profiler
@@ -142306,6 +142883,27 @@ packages:
           algorithm: sha256
   - type: github_release
     repo_owner: ymmt2005
+    repo_name: goint
+    description: Go implementation of Quint
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/ymmt2005/goint/releases/download/{{.Version}}/goint_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: goint_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/ymmt2005/goint/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/ymmt2005/goint/releases/download/{{.Version}}/goint_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
+  - type: github_release
+    repo_owner: ymmt2005
     repo_name: pbschema-lens
     description: HTML site generator for protobuf schema
     version_constraint: "false"
@@ -144094,6 +144692,62 @@ packages:
         supported_envs:
           - linux
           - darwin
+  - type: github_release
+    repo_owner: zozo123
+    repo_name: boat-factory
+    description: Run AI coding agents in boat.dev sandboxes and check their patches in separate sandboxes
+    files:
+      - name: boatfactory
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: Version == "v0.1.0"
+        type: http
+        url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/blood-{{.OS}}-{{.Arch}}
+        asset: blood-{{.OS}}-{{.Arch}}
+        format: raw
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: semver("<= 2.5.2")
+        type: http
+        url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/boatfactory-{{.OS}}-{{.Arch}}
+        asset: boatfactory-{{.OS}}-{{.Arch}}
+        format: raw
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        supported_envs:
+          - linux
+          - darwin/arm64
+      - version_constraint: semver("<= 12.5.0")
+        type: http
+        url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/boatfactory-{{.OS}}-{{.Arch}}
+        asset: boatfactory-{{.OS}}-{{.Arch}}
+        format: raw
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/boatfactory-{{.OS}}-{{.Arch}}
+        asset: boatfactory-{{.OS}}-{{.Arch}}
+        format: raw
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/zozo123/boat-factory/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: zozo123/boat-factory/.github/workflows/release.yml
   - type: github_release
     repo_owner: zquestz
     repo_name: s

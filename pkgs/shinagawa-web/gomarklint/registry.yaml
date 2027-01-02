@@ -8,6 +8,26 @@ packages:
     version_overrides:
       - version_constraint: semver("<= 0.4.1") || Version == "v2.1.0"
         no_asset: true
+      - version_constraint: semver("<= 3.3.3")
+        type: http
+        url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        replacements:
+          amd64: x86_64
+          darwin: Darwin
+          linux: Linux
+          windows: Windows
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{trimV .Version}}_checksums.txt
+          asset: gomarklint_{{trimV .Version}}_checksums.txt
+          algorithm: sha256
+        overrides:
+          - goos: windows
+            type: http
+            url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
+            format: zip
       - version_constraint: "true"
         type: http
         url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
@@ -28,3 +48,13 @@ packages:
             type: http
             url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/gomarklint_{{.OS}}_{{.Arch}}.{{.Format}}
             format: zip
+        cosign:
+          bundle:
+            type: http
+            url: https://gh-proxy.org/github.com/shinagawa-web/gomarklint/releases/download/{{.Version}}/provenance.sigstore.json
+            asset: provenance.sigstore.json
+          opts:
+            - --certificate-identity
+            - https://gh-proxy.org/github.com/shinagawa-web/gomarklint/.github/workflows/goreleaser.yml@refs/tags/{{.Version}}
+            - --certificate-oidc-issuer
+            - https://token.actions.githubusercontent.com

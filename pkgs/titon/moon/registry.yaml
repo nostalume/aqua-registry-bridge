@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - type: github_release
-    repo_owner: moonrepo
+    repo_owner: titon
     repo_name: moon
+    aliases:
+      - name: moonrepo/moon
     description: A build system and monorepo management tool for the web ecosystem, written in Rust
     version_constraint: "false"
     version_overrides:
@@ -10,7 +12,7 @@ packages:
         no_asset: true
       - version_constraint: semver("<= 0.1.0")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
         version_prefix: "@moonrepo/cli@"
         asset: moon-{{.Arch}}-{{.OS}}
         format: raw
@@ -27,7 +29,7 @@ packages:
           - amd64
       - version_constraint: semver("<= 0.11.1")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
         version_prefix: "@moonrepo/cli@"
         asset: moon-{{.Arch}}-{{.OS}}
         format: raw
@@ -40,7 +42,7 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
             replacements:
               arm64: aarch64
         supported_envs:
@@ -49,7 +51,7 @@ packages:
           - amd64
       - version_constraint: semver("<= 1.41.8")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon-{{.Arch}}-{{.OS}}
         asset: moon-{{.Arch}}-{{.OS}}
         format: raw
         windows_arm_emulation: true
@@ -61,7 +63,7 @@ packages:
           windows: pc-windows-msvc
       - version_constraint: "true"
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         windows_arm_emulation: true
@@ -84,12 +86,12 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             replacements:
               amd64: amd64
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/moon/releases/download/{{.Version}}/moon_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: moon

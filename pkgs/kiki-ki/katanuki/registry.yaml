@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
+packages:
+  - type: github_release
+    repo_owner: kiki-ki
+    repo_name: katanuki
+    description: A linter that proofreads Japanese text
+    version_constraint: "false"
+    version_overrides:
+      - version_constraint: semver("<= 0.3.0")
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.gz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: kiki-ki/katanuki/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin
+      - version_constraint: "true"
+        type: http
+        url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        asset: katanuki_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}
+        format: tar.xz
+        checksum:
+          type: http
+          url: https://gh-proxy.org/github.com/kiki-ki/katanuki/releases/download/{{.Version}}/checksums.txt
+          asset: checksums.txt
+          algorithm: sha256
+        github_artifact_attestations:
+          signer_workflow: kiki-ki/katanuki/.github/workflows/release.yml
+        supported_envs:
+          - linux
+          - darwin

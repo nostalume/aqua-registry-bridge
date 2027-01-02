@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/aquaproj/aqua/main/json-schema/registry.json
 packages:
   - type: github_release
-    repo_owner: moonrepo
+    repo_owner: titon
     repo_name: proto
+    aliases:
+      - name: moonrepo/proto
     description: A pluggable multi-language version manager
     version_constraint: "false"
     version_overrides:
       - version_constraint: semver("<= 0.8.2")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         files:
@@ -23,12 +25,12 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
             replacements:
               arm64: aarch64
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Version}}-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: proto
@@ -38,7 +40,7 @@ packages:
           - amd64
       - version_constraint: semver("<= 0.14.1")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         files:
@@ -53,12 +55,12 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             replacements:
               arm64: aarch64
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: proto
@@ -68,7 +70,7 @@ packages:
           - amd64
       - version_constraint: semver("<= 0.20.4")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         files:
@@ -88,12 +90,12 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             replacements:
               arm64: aarch64
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: proto
@@ -103,7 +105,7 @@ packages:
           - amd64
       - version_constraint: semver("<= 0.24.2")
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         files:
@@ -123,12 +125,12 @@ packages:
         overrides:
           - goos: darwin
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             replacements:
               arm64: aarch64
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: proto
@@ -138,7 +140,7 @@ packages:
           - amd64
       - version_constraint: "true"
         type: http
-        url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+        url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         asset: proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
         format: tar.xz
         files:
@@ -159,7 +161,7 @@ packages:
         overrides:
           - goos: windows
             type: http
-            url: https://gh-proxy.org/github.com/moonrepo/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
+            url: https://gh-proxy.org/github.com/titon/proto/releases/download/{{.Version}}/proto_cli-{{.Arch}}-{{.OS}}.{{.Format}}
             format: zip
             files:
               - name: proto
